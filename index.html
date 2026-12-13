@@ -338,7 +338,7 @@
       transform: scale(0.97);
     }
 
-    /* Shared Coming-Soon Preview Card (FAQs 2-9) */
+    /* FAQ 2 Preview Card */
     .checkin-preview-card {
       display: none;
       margin-top: 14px;
@@ -577,6 +577,34 @@
       border-color: var(--amber);
       color: var(--amber-light);
     }
+
+    /* Non-clickable Coming Soon badge for FAQs 3+ */
+    .sim-coming-soon-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      background: rgba(15, 23, 42, 0.8);
+      border: 1px dashed rgba(245, 158, 11, 0.45);
+      color: var(--text-muted);
+      font-family: var(--font-mono);
+      font-size: 0.75rem;
+      font-weight: 700;
+      padding: 6px 12px;
+      border-radius: 9px;
+      cursor: default;
+      user-select: none;
+    }
+
+    .sim-coming-soon-btn span {
+      color: var(--amber-light);
+      font-weight: 800;
+      text-transform: uppercase;
+      font-size: 0.68rem;
+      background: rgba(245, 158, 11, 0.15);
+      border: 1px solid rgba(245, 158, 11, 0.4);
+      padding: 2px 7px;
+      border-radius: 999px;
+    }
   </style>
 </head>
 <body>
@@ -612,7 +640,7 @@
           </span>
         </summary>
         <div class="faq-answer">
-          <p class="faq-a-text">A. Nothing. However, if a trusted organisation with a proven track record of caring for people took on the responsibility—and the honour—of operating a single online self-exclusion portal—a Single National Intake &amp; Routing Hub—individuals could choose to exclude themselves from a single type of gambling or across all channels in moments, with that data instantly relayed to online operators, land-based venues, and device-blocking software of their choosing. Achieving that would require coordinated effort from campaigners, government backing, and industry-wide cooperation.</p>
+          <p class="faq-a-text">A. Nothing. However, one solution would be if a trusted organisation with a proven track record of caring for people took on the responsibility—and the honour—of operating a single online self-exclusion portal—a Single National Intake &amp; Routing Hub—where individuals could choose to exclude themselves from a single type of gambling or across all channels in moments, with that data instantly relayed to online operators, land-based venues, and device-blocking software of their choosing. Achieving that would require coordinated effort from campaigners, government backing, and industry-wide cooperation.</p>
 
           <div id="portalSimContainer" class="sim-embed-wrap" style="display: none;">
             <div class="sim-embed-bar">
@@ -693,20 +721,9 @@
         <div class="faq-answer">
           <p class="faq-a-text">A. Whenever someone self-excludes, their details and photo are uploaded to the venue's self-exclusion database. When anyone attempts to check in—whether as a guest or a member—the system automatically matches their details against those exclusion records, flagging and blocking anyone with an active exclusion before they can access a machine.</p>
 
-          <div id="simCard-faq3" class="checkin-preview-card" aria-live="polite">
-            <div class="checkin-preview-top">
-              <span class="checkin-preview-name">🧪 Database Match &amp; Exclusion Flag Simulation</span>
-              <div class="checkin-preview-actions">
-                <span class="coming-soon-pill">Coming Soon</span>
-                <button type="button" class="listen-btn" onclick="event.stopPropagation(); closeFaqSim('simCard-faq3')">✕ Close</button>
-              </div>
-            </div>
-            <p class="checkin-preview-desc">Interactive walkthrough showing a guest and member check-in attempt being matched against the venue's self-exclusion records in real time, automatically flagging and blocking machine access when an active exclusion is found.</p>
-          </div>
-
           <div class="action-row">
             <div class="action-group">
-              <button class="sim-inline-btn" type="button" onclick="event.stopPropagation(); toggleFaqSim('simCard-faq3')">🧪 Try Database Match Simulation</button>
+              <div class="sim-coming-soon-btn">🧪 Database Match Simulation <span>Coming Soon</span></div>
             </div>
             <button class="listen-btn" type="button" onclick="event.stopPropagation(); toggleReadFaq(this)">🔊 Listen</button>
           </div>
@@ -727,20 +744,9 @@
         <div class="faq-answer">
           <p class="faq-a-text">A. When a customer unlocks a slot machine using their PIN, staff receive a notification to verify that the player matches the checked-in session—which they do by manually checking who is logged in on the system against the person actually sitting at the machine. Staff are also trained to watch out for whenever two or more people are at the same machine and check that everyone watching has checked in too; if a companion hasn't checked in yet, staff politely ask them to complete a guest check-in or register as a member, where any active self-exclusion is automatically flagged and blocked.</p>
 
-          <div id="simCard-faq4" class="checkin-preview-card" aria-live="polite">
-            <div class="checkin-preview-top">
-              <span class="checkin-preview-name">🧪 Verification &amp; Companion Check Simulation</span>
-              <div class="checkin-preview-actions">
-                <span class="coming-soon-pill">Coming Soon</span>
-                <button type="button" class="listen-btn" onclick="event.stopPropagation(); closeFaqSim('simCard-faq4')">✕ Close</button>
-              </div>
-            </div>
-            <p class="checkin-preview-desc">Interactive floor scenario showing the staff PIN-unlock alert, matching the seated player's checked-in photo, and prompting an unverified companion watching beside the machine to check in.</p>
-          </div>
-
           <div class="action-row">
             <div class="action-group">
-              <button class="sim-inline-btn" type="button" onclick="event.stopPropagation(); toggleFaqSim('simCard-faq4')">🧪 Try Verification &amp; Companion Simulation</button>
+              <div class="sim-coming-soon-btn">🧪 Verification &amp; Companion Simulation <span>Coming Soon</span></div>
             </div>
             <button class="listen-btn" type="button" onclick="event.stopPropagation(); toggleReadFaq(this)">🔊 Listen</button>
           </div>
@@ -769,20 +775,9 @@
             <p>In practice, pulling off this kind of relay also forces the two accomplices to make multiple trips back and forth past the Reception desk—a clear behavioural red flag that staff trained on the system are quick to spot, alongside the strict account-sharing penalties logged against the checked-in person's profile. Where the floor pressure mat already deters seat-swapping at the terminal, venues can even choose to keep their existing self-service cash-out machines in place rather than removing them.</p>
           </div>
 
-          <div id="simCard-faq5" class="checkin-preview-card" aria-live="polite">
-            <div class="checkin-preview-top">
-              <span class="checkin-preview-name">🧪 Floor-Mat &amp; Proxy-Play Safeguard Simulation</span>
-              <div class="checkin-preview-actions">
-                <span class="coming-soon-pill">Coming Soon</span>
-                <button type="button" class="listen-btn" onclick="event.stopPropagation(); closeFaqSim('simCard-faq5')">✕ Close</button>
-              </div>
-            </div>
-            <p class="checkin-preview-desc">Interactive simulation demonstrating how stepping off the pressure-sensitive floor mat immediately pauses gameplay and locks the terminal, blocking seat-swaps by self-excluded, underage, or banned individuals and triggering a fresh 10-minute staff verification check.</p>
-          </div>
-
           <div class="action-row">
             <div class="action-group">
-              <button class="sim-inline-btn" type="button" onclick="event.stopPropagation(); toggleFaqSim('simCard-faq5')">🧪 Try Floor-Mat &amp; Proxy-Play Simulation</button>
+              <div class="sim-coming-soon-btn">🧪 Floor-Mat &amp; Proxy-Play Simulation <span>Coming Soon</span></div>
             </div>
             <button class="listen-btn" type="button" onclick="event.stopPropagation(); toggleReadFaq(this)">🔊 Listen</button>
           </div>
@@ -803,20 +798,9 @@
         <div class="faq-answer">
           <p class="faq-a-text">A. Quite a few hurdles—and even if they clear them, that narrow window is a protection in itself. Because a self-excluded person cannot check in themselves, they would first have to rely on an accomplice to check in and unlock a machine for them (which runs straight into the floor-mat and verification safeguards already covered). Even if they went to all that trouble, someone experiencing a lapse and actively attempting to bypass their own exclusion—which is far more common than many people realise—is typically looking to settle in for a proper session rather than play for just a few minutes. Knowing upfront that their play is cut short at a 10-minute maximum and that they risk being flagged by staff acts as two natural deterrents built straight into the system.</p>
 
-          <div id="simCard-faq6" class="checkin-preview-card" aria-live="polite">
-            <div class="checkin-preview-top">
-              <span class="checkin-preview-name">🧪 10-Minute Verification Window Simulation</span>
-              <div class="checkin-preview-actions">
-                <span class="coming-soon-pill">Coming Soon</span>
-                <button type="button" class="listen-btn" onclick="event.stopPropagation(); closeFaqSim('simCard-faq6')">✕ Close</button>
-              </div>
-            </div>
-            <p class="checkin-preview-desc">Interactive timeline simulation showing how the 10-minute verification countdown works alongside accomplice check-in barriers and floor-mat triggers to deter short-window bypass attempts.</p>
-          </div>
-
           <div class="action-row">
             <div class="action-group">
-              <button class="sim-inline-btn" type="button" onclick="event.stopPropagation(); toggleFaqSim('simCard-faq6')">🧪 Try 10-Minute Window Simulation</button>
+              <div class="sim-coming-soon-btn">🧪 10-Minute Window Simulation <span>Coming Soon</span></div>
             </div>
             <button class="listen-btn" type="button" onclick="event.stopPropagation(); toggleReadFaq(this)">🔊 Listen</button>
           </div>
@@ -845,20 +829,9 @@
             </ol>
           </div>
 
-          <div id="simCard-faq7" class="checkin-preview-card" aria-live="polite">
-            <div class="checkin-preview-top">
-              <span class="checkin-preview-name">🧪 Remote-Lock &amp; Reception Procedure Simulation</span>
-              <div class="checkin-preview-actions">
-                <span class="coming-soon-pill">Coming Soon</span>
-                <button type="button" class="listen-btn" onclick="event.stopPropagation(); closeFaqSim('simCard-faq7')">✕ Close</button>
-              </div>
-            </div>
-            <p class="checkin-preview-desc">Interactive staff-device walkthrough showing how a terminal is remotely locked without floor confrontation, directing the player to Reception where identity, exclusion status, and rightful balance ownership are verified.</p>
-          </div>
-
           <div class="action-row">
             <div class="action-group">
-              <button class="sim-inline-btn" type="button" onclick="event.stopPropagation(); toggleFaqSim('simCard-faq7')">🧪 Try Remote-Lock Procedure Simulation</button>
+              <div class="sim-coming-soon-btn">🧪 Remote-Lock Procedure Simulation <span>Coming Soon</span></div>
             </div>
             <button class="listen-btn" type="button" onclick="event.stopPropagation(); toggleReadFaq(this)">🔊 Listen</button>
           </div>
@@ -885,20 +858,9 @@
             </ol>
           </div>
 
-          <div id="simCard-faq8" class="checkin-preview-card" aria-live="polite">
-            <div class="checkin-preview-top">
-              <span class="checkin-preview-name">🧪 Two-Step Account-Sharing Policy Simulation</span>
-              <div class="checkin-preview-actions">
-                <span class="coming-soon-pill">Coming Soon</span>
-                <button type="button" class="listen-btn" onclick="event.stopPropagation(); closeFaqSim('simCard-faq8')">✕ Close</button>
-              </div>
-            </div>
-            <p class="checkin-preview-desc">Interactive compliance simulation illustrating how a first account-sharing breach records a formal first and final warning on a member or guest profile, and a second breach triggers an automatic 12-month venue ban.</p>
-          </div>
-
           <div class="action-row">
             <div class="action-group">
-              <button class="sim-inline-btn" type="button" onclick="event.stopPropagation(); toggleFaqSim('simCard-faq8')">🧪 Try Account-Sharing Policy Simulation</button>
+              <div class="sim-coming-soon-btn">🧪 Account-Sharing Policy Simulation <span>Coming Soon</span></div>
             </div>
             <button class="listen-btn" type="button" onclick="event.stopPropagation(); toggleReadFaq(this)">🔊 Listen</button>
           </div>
@@ -909,7 +871,7 @@
       <details class="faq-item" name="faq-accordion">
         <summary class="faq-question">
           <span class="faq-q-left">
-            <span class="faq-q-text">Q. How does Guest Check-In verify that a brand-new visitor is 18 or over without turning into heavy registration?</span>
+            <span class="faq-q-text">Q. How does Guest Check-In verify that a brand-new visitor is 18?</span>
           </span>
           <span class="faq-q-controls">
             <button class="listen-btn" type="button" onclick="event.preventDefault(); event.stopPropagation(); toggleReadFaq(this)">🔊 Listen</button>
@@ -919,20 +881,9 @@
         <div class="faq-answer">
           <p class="faq-a-text">A. By combining a <strong>PIN-locked screen</strong> with <strong>facial age estimation</strong> and <strong>Challenge 25</strong> at the check-in gate. Because every slot terminal remains locked until a valid PIN is entered, an underage visitor cannot slip onto a machine unnoticed—they have to pass check-in first. During Guest Check-In, the camera runs a sub-second age estimate alongside the self-exclusion check: visitors who clearly appear 25 or older receive their PIN immediately with zero friction, while anyone estimated under 25 has their PIN held until staff verify valid photo ID under Challenge 25.</p>
 
-          <div id="simCard-faq9" class="checkin-preview-card" aria-live="polite">
-            <div class="checkin-preview-top">
-              <span class="checkin-preview-name">🧪 Age Estimation, Challenge 25 &amp; PIN-Locked Screen Simulation</span>
-              <div class="checkin-preview-actions">
-                <span class="coming-soon-pill">Coming Soon</span>
-                <button type="button" class="listen-btn" onclick="event.stopPropagation(); closeFaqSim('simCard-faq9')">✕ Close</button>
-              </div>
-            </div>
-            <p class="checkin-preview-desc">Interactive walkthrough showing how terminals stay PIN-locked until check-in is cleared—using sub-second facial age estimation at the kiosk to issue a PIN immediately for visitors estimated 25+, while holding the PIN for a staff Challenge 25 photo ID check whenever someone appears under 25.</p>
-          </div>
-
           <div class="action-row">
             <div class="action-group">
-              <button class="sim-inline-btn" type="button" onclick="event.stopPropagation(); toggleFaqSim('simCard-faq9')">🧪 Try Age Estimation &amp; Challenge 25 Simulation</button>
+              <div class="sim-coming-soon-btn">🧪 Age Estimation &amp; Challenge 25 Simulation <span>Coming Soon</span></div>
             </div>
             <button class="listen-btn" type="button" onclick="event.stopPropagation(); toggleReadFaq(this)">🔊 Listen</button>
           </div>
@@ -963,17 +914,6 @@
         }
       });
     });
-
-    function toggleFaqSim(cardId) {
-      const card = document.getElementById(cardId);
-      if (!card) return;
-      card.style.display = card.style.display === 'block' ? 'none' : 'block';
-    }
-
-    function closeFaqSim(cardId) {
-      const card = document.getElementById(cardId);
-      if (card) card.style.display = 'none';
-    }
 
     const CHECKIN_SIM_MODES = {
       'kiosk-guest': {
