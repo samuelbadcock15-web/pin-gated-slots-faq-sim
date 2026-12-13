@@ -338,7 +338,7 @@
       transform: scale(0.97);
     }
 
-    /* Shared Coming-Soon Preview Card (FAQs 2-8) */
+    /* Shared Coming-Soon Preview Card (FAQs 2-9) */
     .checkin-preview-card {
       display: none;
       margin-top: 14px;
@@ -899,6 +899,40 @@
           <div class="action-row">
             <div class="action-group">
               <button class="sim-inline-btn" type="button" onclick="event.stopPropagation(); toggleFaqSim('simCard-faq8')">🧪 Try Account-Sharing Policy Simulation</button>
+            </div>
+            <button class="listen-btn" type="button" onclick="event.stopPropagation(); toggleReadFaq(this)">🔊 Listen</button>
+          </div>
+        </div>
+      </details>
+
+      <!-- FAQ 9 -->
+      <details class="faq-item" name="faq-accordion">
+        <summary class="faq-question">
+          <span class="faq-q-left">
+            <span class="faq-q-text">Q. How does Guest Check-In verify that a brand-new visitor is 18 or over without turning into heavy registration?</span>
+          </span>
+          <span class="faq-q-controls">
+            <button class="listen-btn" type="button" onclick="event.preventDefault(); event.stopPropagation(); toggleReadFaq(this)">🔊 Listen</button>
+            <span class="faq-icon">+</span>
+          </span>
+        </summary>
+        <div class="faq-answer">
+          <p class="faq-a-text">A. By combining a <strong>PIN-locked screen</strong> with <strong>facial age estimation</strong> and <strong>Challenge 25</strong> at the check-in gate. Because every slot terminal remains locked until a valid PIN is entered, an underage visitor cannot slip onto a machine unnoticed—they have to pass check-in first. During Guest Check-In, the camera runs a sub-second age estimate alongside the self-exclusion check: visitors who clearly appear 25 or older receive their PIN immediately with zero friction, while anyone estimated under 25 has their PIN held until staff verify valid photo ID under Challenge 25.</p>
+
+          <div id="simCard-faq9" class="checkin-preview-card" aria-live="polite">
+            <div class="checkin-preview-top">
+              <span class="checkin-preview-name">🧪 Age Estimation, Challenge 25 &amp; PIN-Locked Screen Simulation</span>
+              <div class="checkin-preview-actions">
+                <span class="coming-soon-pill">Coming Soon</span>
+                <button type="button" class="listen-btn" onclick="event.stopPropagation(); closeFaqSim('simCard-faq9')">✕ Close</button>
+              </div>
+            </div>
+            <p class="checkin-preview-desc">Interactive walkthrough showing how terminals stay PIN-locked until check-in is cleared—using sub-second facial age estimation at the kiosk to issue a PIN immediately for visitors estimated 25+, while holding the PIN for a staff Challenge 25 photo ID check whenever someone appears under 25.</p>
+          </div>
+
+          <div class="action-row">
+            <div class="action-group">
+              <button class="sim-inline-btn" type="button" onclick="event.stopPropagation(); toggleFaqSim('simCard-faq9')">🧪 Try Age Estimation &amp; Challenge 25 Simulation</button>
             </div>
             <button class="listen-btn" type="button" onclick="event.stopPropagation(); toggleReadFaq(this)">🔊 Listen</button>
           </div>
