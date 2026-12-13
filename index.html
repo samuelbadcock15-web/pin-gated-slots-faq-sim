@@ -482,7 +482,7 @@
       const cleanA = aText.replace(/^\s*A\.\s*/i, '');
 
       const isExpanded = Boolean(item && item.hasAttribute('open'));
-      const speechText = isExpanded ? `${cleanQ} ... ${cleanA}` : cleanQ;
+      const speechText = isExpanded ? cleanA : cleanQ;
 
       const utterance = new SpeechSynthesisUtterance(speechText);
       utterance.lang = 'en-GB';
