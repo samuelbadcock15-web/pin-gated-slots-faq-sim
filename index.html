@@ -18,10 +18,6 @@
       --amber: #f59e0b;
       --amber-light: #fde68a;
       --cyan: #06b6d4;
-      --red: #ef4444;
-      --red-light: #fca5a5;
-      --green: #22c55e;
-      --green-light: #86efac;
       --font-sans: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
       --font-mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
     }
@@ -212,16 +208,8 @@
       border-color: rgba(245, 158, 11, 0.4);
     }
 
-    .faq-item--scenario:hover {
-      border-color: rgba(6, 182, 212, 0.4);
-    }
-
     .faq-item[open] {
       border-color: var(--border-amber);
-    }
-
-    .faq-item--scenario[open] {
-      border-color: var(--border-cyan);
     }
 
     .faq-question {
@@ -237,10 +225,6 @@
       gap: 14px;
     }
 
-    .faq-item--scenario .faq-question {
-      color: #67e8f9;
-    }
-
     .faq-question::-webkit-details-marker {
       display: none;
     }
@@ -252,10 +236,6 @@
       color: var(--amber);
       flex-shrink: 0;
       transition: transform 0.2s ease;
-    }
-
-    .faq-item--scenario .faq-icon {
-      color: var(--cyan);
     }
 
     .faq-item[open] .faq-icon {
@@ -273,86 +253,9 @@
       margin-top: 16px;
       display: flex;
       align-items: center;
-      justify-content: space-between;
+      justify-content: flex-end;
       flex-wrap: wrap;
       gap: 12px;
-    }
-
-    .action-row--end {
-      justify-content: flex-end;
-    }
-
-    .sim-action-group {
-      display: inline-flex;
-      align-items: center;
-      flex-wrap: wrap;
-      gap: 10px;
-    }
-
-    .play-sim-btn {
-      display: inline-flex;
-      align-items: center;
-      gap: 7px;
-      background: rgba(245, 158, 11, 0.16);
-      border: 1px solid rgba(245, 158, 11, 0.45);
-      color: var(--amber-light);
-      font-family: var(--font-mono);
-      font-size: 0.78rem;
-      font-weight: 800;
-      padding: 7px 13px;
-      border-radius: 9px;
-      cursor: pointer;
-      text-decoration: none;
-      transition: background 0.15s ease, border-color 0.15s ease, transform 0.1s ease;
-    }
-
-    .play-sim-btn:hover:not(.is-offline) {
-      background: rgba(245, 158, 11, 0.28);
-      border-color: var(--amber);
-    }
-
-    .play-sim-btn.is-offline {
-      opacity: 0.65;
-      cursor: not-allowed;
-    }
-
-    .status-pill {
-      display: inline-flex;
-      align-items: center;
-      gap: 6px;
-      font-family: var(--font-mono);
-      font-size: 0.74rem;
-      font-weight: 800;
-      padding: 5px 10px;
-      border-radius: 999px;
-    }
-
-    .status-dot {
-      width: 8px;
-      height: 8px;
-      border-radius: 50%;
-    }
-
-    .status-pill--offline {
-      background: rgba(239, 68, 68, 0.14);
-      border: 1px solid rgba(239, 68, 68, 0.45);
-      color: var(--red-light);
-    }
-
-    .status-pill--offline .status-dot {
-      background: var(--red);
-      box-shadow: 0 0 8px rgba(239, 68, 68, 0.8);
-    }
-
-    .status-pill--online {
-      background: rgba(34, 197, 94, 0.14);
-      border: 1px solid rgba(34, 197, 94, 0.45);
-      color: var(--green-light);
-    }
-
-    .status-pill--online .status-dot {
-      background: var(--green);
-      box-shadow: 0 0 8px rgba(34, 197, 94, 0.8);
     }
 
     .listen-btn {
@@ -385,6 +288,41 @@
       border-color: var(--amber);
       color: var(--amber-light);
     }
+
+    .coming-soon-card {
+      background: var(--bg-item);
+      border: 1px dashed var(--border-cyan);
+      border-radius: 14px;
+      padding: 20px 22px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 12px;
+    }
+
+    .coming-soon-text {
+      font-size: 0.96rem;
+      font-weight: 800;
+      color: #67e8f9;
+    }
+
+    .coming-soon-sub {
+      font-size: 0.86rem;
+      color: var(--text-muted);
+      margin-top: 2px;
+    }
+
+    .coming-soon-badge {
+      font-family: var(--font-mono);
+      font-size: 0.75rem;
+      font-weight: 800;
+      color: #67e8f9;
+      background: rgba(6, 182, 212, 0.14);
+      border: 1px solid rgba(6, 182, 212, 0.45);
+      padding: 5px 12px;
+      border-radius: 999px;
+    }
   </style>
 </head>
 <body>
@@ -399,7 +337,7 @@
 
     <header class="hero-card">
       <h1 class="hero-title">Pin-Protected Slots™ — FAQs &amp; Real-World Scenarios</h1>
-      <p class="hero-subtitle">Click any question or scenario below to expand the answer or listen aloud.</p>
+      <p class="hero-subtitle">Click any question below to expand the answer or listen aloud.</p>
       <div class="jump-bar">
         <a class="jump-pill jump-pill--faq" href="#questions-section">❓ Questions</a>
         <a class="jump-pill jump-pill--scenario" href="#scenarios-section">🎬 Real-World Scenarios</a>
@@ -417,7 +355,7 @@
         </summary>
         <div class="faq-answer">
           <p class="faq-a-text">A. Nothing. However, if a trusted organisation with a proven track record of caring for people took on the responsibility—and the honour—of operating a single online self-exclusion portal—a Single National Intake &amp; Routing Hub—individuals could choose to exclude themselves from a single type of gambling or across all channels in moments, with that data instantly relayed to online operators, land-based venues, and device-blocking software of their choosing. Achieving that would require coordinated effort from campaigners, government backing, and industry-wide cooperation.</p>
-          <div class="action-row action-row--end">
+          <div class="action-row">
             <button class="listen-btn" type="button" onclick="toggleReadFaq(this)">🔊 Listen</button>
           </div>
         </div>
@@ -431,7 +369,7 @@
         </summary>
         <div class="faq-answer">
           <p class="faq-a-text">A. Customers can check in at reception, via on-site kiosks, or directly on their mobile phone before accessing any slot machines.</p>
-          <div class="action-row action-row--end">
+          <div class="action-row">
             <button class="listen-btn" type="button" onclick="toggleReadFaq(this)">🔊 Listen</button>
           </div>
         </div>
@@ -445,7 +383,7 @@
         </summary>
         <div class="faq-answer">
           <p class="faq-a-text">A. Whenever someone self-excludes, their details and photo are uploaded to the venue's self-exclusion database. When anyone attempts to check in—whether as a guest or a member—the system automatically matches their details against those exclusion records, flagging and blocking anyone with an active exclusion before they can access a machine.</p>
-          <div class="action-row action-row--end">
+          <div class="action-row">
             <button class="listen-btn" type="button" onclick="toggleReadFaq(this)">🔊 Listen</button>
           </div>
         </div>
@@ -458,8 +396,8 @@
           <span class="faq-icon">+</span>
         </summary>
         <div class="faq-answer">
-          <p class="faq-a-text">A. When a customer unlocks a slot machine using their PIN, staff receive a notification to verify that the player matches the checked-in session—which they do by manually checking who is logged in on the system against the person actually sitting at the machine. At the same time, staff check whether anyone watching has also checked in; if a companion hasn't checked in yet, staff politely ask them to complete a guest check-in or register as a member, where any active self-exclusion is automatically flagged and blocked.</p>
-          <div class="action-row action-row--end">
+          <p class="faq-a-text">A. When a customer unlocks a slot machine using their PIN, staff receive a notification to verify that the player matches the checked-in session—which they do by manually checking who is logged in on the system against the person actually sitting at the machine. Staff are also trained to watch out for whenever two or more people are at the same machine and check that everyone watching has checked in too; if a companion hasn't checked in yet, staff politely ask them to complete a guest check-in or register as a member, where any active self-exclusion is automatically flagged and blocked.</p>
+          <div class="action-row">
             <button class="listen-btn" type="button" onclick="toggleReadFaq(this)">🔊 Listen</button>
           </div>
         </div>
@@ -468,27 +406,13 @@
     </section>
 
     <h2 class="section-heading" id="scenarios-section">Real-World Scenarios</h2>
-    <section class="faq-list" id="scenarioList">
-
-      <!-- SCENARIO 1 -->
-      <details class="faq-item faq-item--scenario">
-        <summary class="faq-question">
-          <span class="faq-q-text">Scenario: Two people are standing at a slot machine and staff step in—what happens if the companion is self-excluded or unverified?</span>
-          <span class="faq-icon">+</span>
-        </summary>
-        <div class="faq-answer">
-          <p class="faq-a-text">If someone is self-excluded, they cannot pass initial check-in because their photo is flagged against the venue's exclusion database. When staff see two people at a machine, they verify that the person playing matches the checked-in session and check whether the companion is registered on the system. If the companion hasn't checked in, staff politely ask them to check in as a guest or register as a member.</p>
-          <div class="action-row">
-            <div class="sim-action-group">
-              <button class="play-sim-btn is-offline" type="button" disabled title="This interactive scenario simulation is currently offline">▶ Play Simulation</button>
-              <span class="status-pill status-pill--offline"><span class="status-dot"></span>Status: Offline</span>
-            </div>
-            <button class="listen-btn" type="button" onclick="toggleReadFaq(this)">🔊 Listen</button>
-          </div>
-        </div>
-      </details>
-
-    </section>
+    <div class="coming-soon-card">
+      <div>
+        <div class="coming-soon-text">🎬 Real-World Scenarios — Coming Soon</div>
+        <div class="coming-soon-sub">Interactive walkthroughs and playable floor scenarios are currently in development.</div>
+      </div>
+      <span class="coming-soon-badge">COMING SOON</span>
+    </div>
   </main>
 
   <script>
