@@ -32,6 +32,10 @@
       padding: 0;
     }
 
+    html {
+      scroll-behavior: smooth;
+    }
+
     body {
       min-height: 100vh;
       background: radial-gradient(circle at 50% 0%, rgba(245, 158, 11, 0.12), var(--bg-base) 65%);
@@ -112,7 +116,7 @@
       border: 1.5px solid var(--border-amber);
       border-radius: 20px;
       padding: 28px 28px;
-      margin-bottom: 26px;
+      margin-bottom: 22px;
       box-shadow: 0 20px 50px rgba(0, 0, 0, 0.75), inset 0 0 28px rgba(245, 158, 11, 0.06);
     }
 
@@ -128,6 +132,51 @@
     .hero-subtitle {
       font-size: 0.94rem;
       color: var(--text-muted);
+      margin-bottom: 18px;
+    }
+
+    .jump-bar {
+      display: flex;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 10px;
+      padding-top: 16px;
+      border-top: 1px solid rgba(148, 163, 184, 0.15);
+    }
+
+    .jump-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      font-family: var(--font-mono);
+      font-size: 0.78rem;
+      font-weight: 800;
+      text-decoration: none;
+      padding: 7px 14px;
+      border-radius: 999px;
+      transition: background 0.15s ease, border-color 0.15s ease, transform 0.1s ease;
+    }
+
+    .jump-pill--faq {
+      background: rgba(245, 158, 11, 0.14);
+      border: 1px solid rgba(245, 158, 11, 0.45);
+      color: var(--amber-light);
+    }
+
+    .jump-pill--faq:hover {
+      background: rgba(245, 158, 11, 0.24);
+      border-color: var(--amber);
+    }
+
+    .jump-pill--scenario {
+      background: rgba(6, 182, 212, 0.14);
+      border: 1px solid rgba(6, 182, 212, 0.45);
+      color: #67e8f9;
+    }
+
+    .jump-pill--scenario:hover {
+      background: rgba(6, 182, 212, 0.24);
+      border-color: var(--cyan);
     }
 
     .section-heading {
@@ -137,17 +186,18 @@
       letter-spacing: 0.08em;
       text-transform: uppercase;
       color: var(--text-muted);
-      margin: 26px 0 12px 4px;
+      margin: 28px 0 12px 4px;
+      scroll-margin-top: 20px;
     }
 
     .section-heading:first-of-type {
-      margin-top: 0;
+      margin-top: 6px;
     }
 
     .faq-list {
       display: flex;
       flex-direction: column;
-      gap: 14px;
+      gap: 12px;
     }
 
     .faq-item {
@@ -155,7 +205,15 @@
       border: 1px solid var(--border-subtle);
       border-radius: 14px;
       overflow: hidden;
-      transition: border-color 0.15s ease;
+      transition: border-color 0.15s ease, background 0.15s ease;
+    }
+
+    .faq-item:hover {
+      border-color: rgba(245, 158, 11, 0.4);
+    }
+
+    .faq-item--scenario:hover {
+      border-color: rgba(6, 182, 212, 0.4);
     }
 
     .faq-item[open] {
@@ -169,8 +227,8 @@
     .faq-question {
       list-style: none;
       cursor: pointer;
-      padding: 18px 20px;
-      font-size: 1rem;
+      padding: 17px 20px;
+      font-size: 0.98rem;
       font-weight: 800;
       color: var(--amber-light);
       display: flex;
@@ -189,7 +247,7 @@
 
     .faq-icon {
       font-family: var(--font-mono);
-      font-size: 1.1rem;
+      font-size: 1.15rem;
       font-weight: 900;
       color: var(--amber);
       flex-shrink: 0;
@@ -341,14 +399,18 @@
 
     <header class="hero-card">
       <h1 class="hero-title">Pin-Protected Slots™ — FAQs &amp; Real-World Scenarios</h1>
-      <p class="hero-subtitle">Answers about how PIN-gated access, check-in, and self-exclusion safeguards work.</p>
+      <p class="hero-subtitle">Click any question or scenario below to expand the answer or listen aloud.</p>
+      <div class="jump-bar">
+        <a class="jump-pill jump-pill--faq" href="#questions-section">❓ Questions</a>
+        <a class="jump-pill jump-pill--scenario" href="#scenarios-section">🎬 Real-World Scenarios</a>
+      </div>
     </header>
 
-    <h2 class="section-heading">Frequently Asked Questions</h2>
+    <h2 class="section-heading" id="questions-section">Frequently Asked Questions</h2>
     <section class="faq-list" id="faqList">
 
       <!-- FAQ 1 -->
-      <details class="faq-item" open>
+      <details class="faq-item">
         <summary class="faq-question">
           <span class="faq-q-text">Q. What's to stop someone who self-excludes from simply going elsewhere?</span>
           <span class="faq-icon">+</span>
@@ -362,7 +424,7 @@
       </details>
 
       <!-- FAQ 2 -->
-      <details class="faq-item" open>
+      <details class="faq-item">
         <summary class="faq-question">
           <span class="faq-q-text">Q. How do customers check in to the venue?</span>
           <span class="faq-icon">+</span>
@@ -376,7 +438,7 @@
       </details>
 
       <!-- FAQ 3 -->
-      <details class="faq-item" open>
+      <details class="faq-item">
         <summary class="faq-question">
           <span class="faq-q-text">Q. How does the system know if someone checking in is self-excluded?</span>
           <span class="faq-icon">+</span>
@@ -391,11 +453,11 @@
 
     </section>
 
-    <h2 class="section-heading">Real-World Scenarios</h2>
+    <h2 class="section-heading" id="scenarios-section">Real-World Scenarios</h2>
     <section class="faq-list" id="scenarioList">
 
       <!-- SCENARIO 1 -->
-      <details class="faq-item faq-item--scenario" open>
+      <details class="faq-item faq-item--scenario">
         <summary class="faq-question">
           <span class="faq-q-text">Scenario: Two people are standing at a slot machine and staff step in—what happens if the companion is self-excluded or unverified?</span>
           <span class="faq-icon">+</span>
