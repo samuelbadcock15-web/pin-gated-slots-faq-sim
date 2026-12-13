@@ -1,4 +1,753 @@
-<!-- FAQ 5 -->
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Pin-Protected Slots™ — FAQs &amp; Real-World Scenarios</title>
+  <style>
+    :root {
+      --bg-base: #040711;
+      --bg-card: rgba(9, 14, 26, 0.92);
+      --bg-item: rgba(15, 23, 42, 0.85);
+      --border-subtle: rgba(148, 163, 184, 0.25);
+      --border-amber: rgba(245, 158, 11, 0.55);
+      --border-cyan: rgba(6, 182, 212, 0.45);
+      --text-primary: #f8fafc;
+      --text-secondary: #cbd5e1;
+      --text-muted: #94a3b8;
+      --amber: #f59e0b;
+      --amber-light: #fde68a;
+      --cyan: #06b6d4;
+      --font-sans: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      --font-mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+    }
+
+    *, *::before, *::after {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      min-height: 100vh;
+      background: radial-gradient(circle at 50% 0%, rgba(245, 158, 11, 0.12), var(--bg-base) 65%);
+      font-family: var(--font-sans);
+      color: var(--text-primary);
+      line-height: 1.6;
+      padding: 34px 16px 60px;
+    }
+
+    .container {
+      width: min(860px, 100%);
+      margin: 0 auto;
+    }
+
+    .hero-card {
+      background: var(--bg-card);
+      border: 1.5px solid var(--border-amber);
+      border-radius: 20px;
+      padding: 28px 28px;
+      margin-bottom: 24px;
+      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.75), inset 0 0 28px rgba(245, 158, 11, 0.06);
+    }
+
+    .hero-title {
+      font-size: clamp(1.35rem, 3.2vw, 1.85rem);
+      font-weight: 900;
+      color: var(--amber-light);
+      letter-spacing: 0.01em;
+      line-height: 1.25;
+      margin-bottom: 8px;
+    }
+
+    .hero-subtitle {
+      font-size: 0.94rem;
+      color: var(--text-muted);
+      margin-bottom: 18px;
+    }
+
+    .sim-bar {
+      display: flex;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 12px;
+      padding-top: 18px;
+      border-top: 1px solid rgba(148, 163, 184, 0.15);
+    }
+
+    .sim-btn {
+      display: inline-flex;
+      flex-direction: column;
+      align-items: flex-start;
+      gap: 2px;
+      background: rgba(15, 23, 42, 0.9);
+      border: 1px solid var(--border-subtle);
+      color: var(--text-primary);
+      text-decoration: none;
+      padding: 10px 16px;
+      border-radius: 11px;
+      transition: border-color 0.15s ease, background 0.15s ease, color 0.15s ease, transform 0.1s ease;
+    }
+
+    .sim-btn-main {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 0.86rem;
+      font-weight: 800;
+      line-height: 1.25;
+    }
+
+    .sim-btn-sub {
+      font-family: var(--font-mono);
+      font-size: 0.7rem;
+      font-weight: 700;
+      opacity: 0.85;
+      line-height: 1.2;
+    }
+
+    .sim-btn--customer {
+      border-color: rgba(6, 182, 212, 0.45);
+      color: #67e8f9;
+    }
+
+    .sim-btn--customer:hover {
+      border-color: var(--cyan);
+      background: rgba(6, 182, 212, 0.14);
+      color: #cffafe;
+    }
+
+    .sim-btn--staff {
+      border-color: rgba(245, 158, 11, 0.45);
+      color: var(--amber-light);
+    }
+
+    .sim-btn--staff:hover {
+      border-color: var(--amber);
+      background: rgba(245, 158, 11, 0.14);
+    }
+
+    .sim-btn:active {
+      transform: scale(0.97);
+    }
+
+    .section-heading {
+      font-family: var(--font-mono);
+      font-size: 0.8rem;
+      font-weight: 800;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--text-muted);
+      margin: 28px 0 12px 4px;
+    }
+
+    .section-heading:first-of-type {
+      margin-top: 6px;
+    }
+
+    .faq-list {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .faq-item {
+      background: var(--bg-item);
+      border: 1px solid var(--border-subtle);
+      border-radius: 14px;
+      overflow: hidden;
+      transition: border-color 0.15s ease, background 0.15s ease;
+    }
+
+    .faq-item:hover {
+      border-color: rgba(245, 158, 11, 0.4);
+    }
+
+    .faq-item[open] {
+      border-color: var(--border-amber);
+    }
+
+    .faq-question {
+      list-style: none;
+      cursor: pointer;
+      padding: 15px 18px;
+      font-size: 0.98rem;
+      font-weight: 800;
+      color: var(--amber-light);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .faq-question::-webkit-details-marker {
+      display: none;
+    }
+
+    .faq-q-left {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex: 1;
+      min-width: 0;
+    }
+
+    .faq-q-controls {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      flex-shrink: 0;
+    }
+
+    .faq-icon {
+      font-family: var(--font-mono);
+      font-size: 1.15rem;
+      font-weight: 900;
+      color: var(--amber);
+      flex-shrink: 0;
+      transition: transform 0.2s ease;
+    }
+
+    .faq-item[open] .faq-icon {
+      transform: rotate(45deg);
+    }
+
+    .faq-item[open] .faq-q-controls .listen-btn {
+      display: none;
+    }
+
+    .faq-answer {
+      padding: 14px 20px 20px;
+      font-size: 0.94rem;
+      color: var(--text-secondary);
+      border-top: 1px solid rgba(148, 163, 184, 0.14);
+    }
+
+    .faq-a-text p + p,
+    .faq-a-text ol {
+      margin-top: 12px;
+    }
+
+    .faq-a-text ol {
+      padding-left: 22px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .faq-a-text li strong {
+      color: var(--text-primary);
+    }
+
+    /* Check-in Simulation Launcher (FAQ 2) */
+    .checkin-launcher {
+      margin-top: 16px;
+      padding: 14px 16px;
+      border-radius: 12px;
+      background: rgba(9, 14, 26, 0.72);
+      border: 1px solid rgba(6, 182, 212, 0.32);
+    }
+
+    .checkin-launcher-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 10px;
+    }
+
+    .checkin-launcher-title {
+      font-family: var(--font-mono);
+      font-size: 0.76rem;
+      font-weight: 800;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+      color: #67e8f9;
+    }
+
+    .coming-soon-pill {
+      font-family: var(--font-mono);
+      font-size: 0.68rem;
+      font-weight: 800;
+      letter-spacing: 0.05em;
+      text-transform: uppercase;
+      color: var(--amber-light);
+      background: rgba(245, 158, 11, 0.15);
+      border: 1px solid rgba(245, 158, 11, 0.45);
+      padding: 3px 9px;
+      border-radius: 999px;
+    }
+
+    .checkin-controls {
+      display: flex;
+      align-items: stretch;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+
+    .checkin-select {
+      flex: 1 1 250px;
+      min-width: 0;
+      padding: 9px 12px;
+      border-radius: 9px;
+      border: 1px solid rgba(148, 163, 184, 0.35);
+      background: #0f172a;
+      color: var(--text-primary);
+      font-family: var(--font-sans);
+      font-size: 0.88rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: border-color 0.15s ease;
+    }
+
+    .checkin-select:focus {
+      outline: none;
+      border-color: var(--cyan);
+    }
+
+    .activate-btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      padding: 9px 18px;
+      border-radius: 9px;
+      border: 1px solid rgba(245, 158, 11, 0.55);
+      background: linear-gradient(135deg, rgba(245, 158, 11, 0.24), rgba(245, 158, 11, 0.12));
+      color: var(--amber-light);
+      font-family: var(--font-mono);
+      font-size: 0.8rem;
+      font-weight: 800;
+      letter-spacing: 0.03em;
+      cursor: pointer;
+      transition: background 0.15s ease, border-color 0.15s ease, transform 0.1s ease;
+    }
+
+    .activate-btn:hover {
+      background: rgba(245, 158, 11, 0.32);
+      border-color: var(--amber);
+    }
+
+    .activate-btn:active {
+      transform: scale(0.97);
+    }
+
+    /* Shared Coming-Soon Preview Card (FAQs 2-9) */
+    .checkin-preview-card {
+      display: none;
+      margin-top: 14px;
+      padding: 13px 15px;
+      border-radius: 11px;
+      background: rgba(9, 14, 26, 0.9);
+      border: 1px dashed rgba(245, 158, 11, 0.45);
+      font-size: 0.87rem;
+    }
+
+    .checkin-preview-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 6px;
+    }
+
+    .checkin-preview-actions {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .checkin-preview-name {
+      font-weight: 800;
+      color: var(--amber-light);
+    }
+
+    .checkin-preview-desc {
+      color: var(--text-muted);
+      line-height: 1.5;
+    }
+
+    /* Portal Simulation (FAQ 1) */
+    .sim-embed-wrap {
+      margin-top: 14px;
+      border: 1px solid rgba(6, 182, 212, 0.45);
+      border-radius: 14px;
+      overflow: hidden;
+      background: #0f1720;
+    }
+
+    .sim-embed-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding: 8px 12px;
+      background: rgba(15, 23, 42, 0.95);
+      border-bottom: 1px solid rgba(148, 163, 184, 0.16);
+      font-family: var(--font-mono);
+      font-size: 0.75rem;
+      color: #67e8f9;
+    }
+
+    .sim-embed-body {
+      padding: 16px;
+      color: #f2f6f9;
+    }
+
+    .sim-embed-body h3 {
+      margin: 0 0 4px;
+      color: #fde68a;
+      font-size: 1.2rem;
+    }
+
+    .sim-embed-sub {
+      color: #a9c7da;
+      font-size: 0.88rem;
+      margin-bottom: 12px;
+    }
+
+    .sim-embed-notice {
+      background: #12202d;
+      border-left: 4px solid #4fc3f7;
+      padding: 10px 12px;
+      border-radius: 8px;
+      font-size: 0.83rem;
+      color: #cfe3f0;
+      margin-bottom: 14px;
+    }
+
+    .sim-embed-body fieldset {
+      border: 1px solid #334b5f;
+      border-radius: 12px;
+      padding: 12px 14px;
+      margin-bottom: 14px;
+      background: rgba(22, 36, 50, 0.45);
+    }
+
+    .sim-embed-body legend {
+      font-weight: 700;
+      padding: 0 6px;
+      font-size: 0.9rem;
+      color: #e2f1f8;
+    }
+
+    .sim-embed-body label.field-label {
+      display: block;
+      margin: 10px 0 4px;
+      font-size: 0.86rem;
+      font-weight: 600;
+    }
+
+    .sim-embed-body label.field-label:first-child {
+      margin-top: 0;
+    }
+
+    .sim-embed-body input[type="text"],
+    .sim-embed-body input[type="date"],
+    .sim-embed-body select {
+      width: 100%;
+      padding: 9px 11px;
+      border-radius: 8px;
+      border: 1px solid #4a5f72;
+      background: #162432;
+      color: #f2f6f9;
+      font-size: 0.9rem;
+      font-family: inherit;
+    }
+
+    .sim-channel-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+      gap: 8px;
+      margin-top: 6px;
+    }
+
+    .sim-channel-label {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      background: #162432;
+      border: 1px solid rgba(148, 163, 184, 0.16);
+      padding: 8px 10px;
+      border-radius: 8px;
+      cursor: pointer;
+      font-size: 0.85rem;
+    }
+
+    .sim-submit-btn {
+      width: 100%;
+      padding: 11px 16px;
+      font-size: 0.95rem;
+      font-weight: 700;
+      border: none;
+      border-radius: 10px;
+      background: linear-gradient(45deg, #4fc3f7, #2a9df4);
+      color: #0b1a24;
+      cursor: pointer;
+      font-family: inherit;
+    }
+
+    .sim-confirm-box {
+      display: none;
+      margin-top: 14px;
+      padding: 14px;
+      border-radius: 12px;
+      background: rgba(16, 42, 56, 0.9);
+      border: 1px solid #4fc3f7;
+    }
+
+    .sim-confirm-box h4 {
+      color: #7dd3fc;
+      margin-bottom: 6px;
+      font-size: 1rem;
+    }
+
+    .sim-confirm-box ul {
+      margin: 8px 0 0 18px;
+      font-size: 0.88rem;
+    }
+
+    .sim-pdf-btn {
+      margin-top: 12px;
+      padding: 9px 14px;
+      font-size: 0.86rem;
+      font-weight: 700;
+      border-radius: 8px;
+      border: 1px solid #4fc3f7;
+      background: rgba(79, 195, 247, 0.15);
+      color: #bae6fd;
+      cursor: pointer;
+      font-family: inherit;
+    }
+
+    .action-row {
+      margin-top: 16px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 12px;
+    }
+
+    .action-group {
+      display: flex;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+
+    .listen-btn,
+    .sim-inline-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      background: rgba(6, 182, 212, 0.14);
+      border: 1px solid rgba(6, 182, 212, 0.45);
+      color: #67e8f9;
+      font-family: var(--font-mono);
+      font-size: 0.76rem;
+      font-weight: 800;
+      padding: 6px 12px;
+      border-radius: 9px;
+      cursor: pointer;
+      text-decoration: none;
+      transition: background 0.15s ease, border-color 0.15s ease, transform 0.1s ease;
+    }
+
+    .listen-btn:hover,
+    .sim-inline-btn:hover {
+      background: rgba(6, 182, 212, 0.25);
+      border-color: var(--cyan);
+    }
+
+    .listen-btn:active,
+    .sim-inline-btn:active {
+      transform: scale(0.96);
+    }
+
+    .listen-btn.speaking {
+      background: rgba(245, 158, 11, 0.22);
+      border-color: var(--amber);
+      color: var(--amber-light);
+    }
+  </style>
+</head>
+<body>
+
+  <main class="container">
+    <header class="hero-card">
+      <h1 class="hero-title">Pin-Protected Slots™ — FAQs &amp; Real-World Scenarios</h1>
+      <p class="hero-subtitle">Click any question to expand the answer, or press Listen to read aloud.</p>
+      <div class="sim-bar">
+        <a class="sim-btn sim-btn--customer" href="https://pin-protected-slots-sim-customer.onrender.com/" target="_blank" rel="noopener noreferrer">
+          <span class="sim-btn-main">🎮 Customer Mode</span>
+          <span class="sim-btn-sub">(under construction)</span>
+        </a>
+        <a class="sim-btn sim-btn--staff" href="https://pin-protected-slots-sim.onrender.com/" target="_blank" rel="noopener noreferrer">
+          <span class="sim-btn-main">🛡️ Staff Mode</span>
+          <span class="sim-btn-sub">(under construction)</span>
+        </a>
+      </div>
+    </header>
+
+    <h2 class="section-heading" id="questions-section">Frequently Asked Questions</h2>
+    <section class="faq-list" id="faqList">
+
+      <!-- FAQ 1 -->
+      <details class="faq-item" name="faq-accordion">
+        <summary class="faq-question">
+          <span class="faq-q-left">
+            <span class="faq-q-text">Q. What's to stop someone who self-excludes from simply going elsewhere?</span>
+          </span>
+          <span class="faq-q-controls">
+            <button class="listen-btn" type="button" onclick="event.preventDefault(); event.stopPropagation(); toggleReadFaq(this)">🔊 Listen</button>
+            <span class="faq-icon">+</span>
+          </span>
+        </summary>
+        <div class="faq-answer">
+          <p class="faq-a-text">A. Nothing. However, if a trusted organisation with a proven track record of caring for people took on the responsibility—and the honour—of operating a single online self-exclusion portal—a Single National Intake &amp; Routing Hub—individuals could choose to exclude themselves from a single type of gambling or across all channels in moments, with that data instantly relayed to online operators, land-based venues, and device-blocking software of their choosing. Achieving that would require coordinated effort from campaigners, government backing, and industry-wide cooperation.</p>
+
+          <div id="portalSimContainer" class="sim-embed-wrap" style="display: none;">
+            <div class="sim-embed-bar">
+              <span>🧪 UNIFIED SELF-EXCLUSION PORTAL SIMULATION (DEMO)</span>
+              <button type="button" class="listen-btn" onclick="event.stopPropagation(); togglePortalSim()">✕ Hide</button>
+            </div>
+            <div id="portalSimMount" class="sim-embed-body"></div>
+          </div>
+
+          <div class="action-row">
+            <div class="action-group">
+              <button class="sim-inline-btn" type="button" onclick="event.stopPropagation(); togglePortalSim()">🧪 Try Portal Simulation</button>
+            </div>
+            <button class="listen-btn" type="button" onclick="event.stopPropagation(); toggleReadFaq(this)">🔊 Listen</button>
+          </div>
+        </div>
+      </details>
+
+      <!-- FAQ 2 -->
+      <details class="faq-item" name="faq-accordion">
+        <summary class="faq-question">
+          <span class="faq-q-left">
+            <span class="faq-q-text">Q. How do customers check in to the venue?</span>
+          </span>
+          <span class="faq-q-controls">
+            <button class="listen-btn" type="button" onclick="event.preventDefault(); event.stopPropagation(); toggleReadFaq(this)">🔊 Listen</button>
+            <span class="faq-icon">+</span>
+          </span>
+        </summary>
+        <div class="faq-answer">
+          <p class="faq-a-text">A. Guests and members can check in at Reception or via on-site kiosks, while registered members can also log in directly on their mobile phone before accessing any slot machines.</p>
+
+          <div class="checkin-launcher">
+            <div class="checkin-launcher-header">
+              <span class="checkin-launcher-title">🖥️ Interactive Check-In Simulations</span>
+              <span class="coming-soon-pill">Coming Soon</span>
+            </div>
+            <div class="checkin-controls">
+              <select id="checkinModeSelect" class="checkin-select" aria-label="Select check-in simulation">
+                <option value="kiosk-guest">1. Kiosk — Guest Check-In (Coming Soon)</option>
+                <option value="kiosk-member">2. Kiosk — Members Check-In (Coming Soon)</option>
+                <option value="reception-guest">3. Reception — Guest Check-In (Coming Soon)</option>
+                <option value="reception-member">4. Reception — Members Check-In (Coming Soon)</option>
+                <option value="mobile-member">5. Mobile — Members Log-In (Coming Soon)</option>
+              </select>
+              <button type="button" class="activate-btn" onclick="event.stopPropagation(); activateCheckinSim()">⚡ Activate</button>
+            </div>
+            <div id="checkinPreviewCard" class="checkin-preview-card" aria-live="polite">
+              <div class="checkin-preview-top">
+                <span id="checkinPreviewName" class="checkin-preview-name"></span>
+                <div class="checkin-preview-actions">
+                  <span class="coming-soon-pill">Under Construction</span>
+                  <button type="button" class="listen-btn" onclick="event.stopPropagation(); closeCheckinSim()">✕ Close</button>
+                </div>
+              </div>
+              <p id="checkinPreviewDesc" class="checkin-preview-desc"></p>
+            </div>
+          </div>
+
+          <div class="action-row">
+            <span></span>
+            <button class="listen-btn" type="button" onclick="event.stopPropagation(); toggleReadFaq(this)">🔊 Listen</button>
+          </div>
+        </div>
+      </details>
+
+      <!-- FAQ 3 -->
+      <details class="faq-item" name="faq-accordion">
+        <summary class="faq-question">
+          <span class="faq-q-left">
+            <span class="faq-q-text">Q. How does the system know if someone checking in is self-excluded?</span>
+          </span>
+          <span class="faq-q-controls">
+            <button class="listen-btn" type="button" onclick="event.preventDefault(); event.stopPropagation(); toggleReadFaq(this)">🔊 Listen</button>
+            <span class="faq-icon">+</span>
+          </span>
+        </summary>
+        <div class="faq-answer">
+          <p class="faq-a-text">A. Whenever someone self-excludes, their details and photo are uploaded to the venue's self-exclusion database. When anyone attempts to check in—whether as a guest or a member—the system automatically matches their details against those exclusion records, flagging and blocking anyone with an active exclusion before they can access a machine.</p>
+
+          <div id="simCard-faq3" class="checkin-preview-card" aria-live="polite">
+            <div class="checkin-preview-top">
+              <span class="checkin-preview-name">🧪 Database Match &amp; Exclusion Flag Simulation</span>
+              <div class="checkin-preview-actions">
+                <span class="coming-soon-pill">Coming Soon</span>
+                <button type="button" class="listen-btn" onclick="event.stopPropagation(); closeFaqSim('simCard-faq3')">✕ Close</button>
+              </div>
+            </div>
+            <p class="checkin-preview-desc">Interactive walkthrough showing a guest and member check-in attempt being matched against the venue's self-exclusion records in real time, automatically flagging and blocking machine access when an active exclusion is found.</p>
+          </div>
+
+          <div class="action-row">
+            <div class="action-group">
+              <button class="sim-inline-btn" type="button" onclick="event.stopPropagation(); toggleFaqSim('simCard-faq3')">🧪 Try Database Match Simulation</button>
+            </div>
+            <button class="listen-btn" type="button" onclick="event.stopPropagation(); toggleReadFaq(this)">🔊 Listen</button>
+          </div>
+        </div>
+      </details>
+
+      <!-- FAQ 4 -->
+      <details class="faq-item" name="faq-accordion">
+        <summary class="faq-question">
+          <span class="faq-q-left">
+            <span class="faq-q-text">Q. How do staff check that the person playing—and anyone watching—isn't self-excluded?</span>
+          </span>
+          <span class="faq-q-controls">
+            <button class="listen-btn" type="button" onclick="event.preventDefault(); event.stopPropagation(); toggleReadFaq(this)">🔊 Listen</button>
+            <span class="faq-icon">+</span>
+          </span>
+        </summary>
+        <div class="faq-answer">
+          <p class="faq-a-text">A. When a customer unlocks a slot machine using their PIN, staff receive a notification to verify that the player matches the checked-in session—which they do by manually checking who is logged in on the system against the person actually sitting at the machine. Staff are also trained to watch out for whenever two or more people are at the same machine and check that everyone watching has checked in too; if a companion hasn't checked in yet, staff politely ask them to complete a guest check-in or register as a member, where any active self-exclusion is automatically flagged and blocked.</p>
+
+          <div id="simCard-faq4" class="checkin-preview-card" aria-live="polite">
+            <div class="checkin-preview-top">
+              <span class="checkin-preview-name">🧪 Verification &amp; Companion Check Simulation</span>
+              <div class="checkin-preview-actions">
+                <span class="coming-soon-pill">Coming Soon</span>
+                <button type="button" class="listen-btn" onclick="event.stopPropagation(); closeFaqSim('simCard-faq4')">✕ Close</button>
+              </div>
+            </div>
+            <p class="checkin-preview-desc">Interactive floor scenario showing the staff PIN-unlock alert, matching the seated player's checked-in photo, and prompting an unverified companion watching beside the machine to check in.</p>
+          </div>
+
+          <div class="action-row">
+            <div class="action-group">
+              <button class="sim-inline-btn" type="button" onclick="event.stopPropagation(); toggleFaqSim('simCard-faq4')">🧪 Try Verification &amp; Companion Simulation</button>
+            </div>
+            <button class="listen-btn" type="button" onclick="event.stopPropagation(); toggleReadFaq(this)">🔊 Listen</button>
+          </div>
+        </div>
+      </details>
+
+      <!-- FAQ 5 -->
       <details class="faq-item" name="faq-accordion">
         <summary class="faq-question">
           <span class="faq-q-left">
@@ -39,3 +788,671 @@
           </div>
         </div>
       </details>
+
+      <!-- FAQ 6 -->
+      <details class="faq-item" name="faq-accordion">
+        <summary class="faq-question">
+          <span class="faq-q-left">
+            <span class="faq-q-text">Q. What's to stop a self-excluded customer from coming into the venue, playing for less than 10 minutes, and leaving before staff have had the opportunity to carry out the verification check?</span>
+          </span>
+          <span class="faq-q-controls">
+            <button class="listen-btn" type="button" onclick="event.preventDefault(); event.stopPropagation(); toggleReadFaq(this)">🔊 Listen</button>
+            <span class="faq-icon">+</span>
+          </span>
+        </summary>
+        <div class="faq-answer">
+          <p class="faq-a-text">A. Quite a few hurdles—and even if they clear them, that narrow window is a protection in itself. Because a self-excluded person cannot check in themselves, they would first have to rely on an accomplice to check in and unlock a machine for them (which runs straight into the floor-mat and verification safeguards already covered). Even if they went to all that trouble, someone experiencing a lapse and actively attempting to bypass their own exclusion—which is far more common than many people realise—is typically looking to settle in for a proper session rather than play for just a few minutes. Knowing upfront that their play is cut short at a 10-minute maximum and that they risk being flagged by staff acts as two natural deterrents built straight into the system.</p>
+
+          <div id="simCard-faq6" class="checkin-preview-card" aria-live="polite">
+            <div class="checkin-preview-top">
+              <span class="checkin-preview-name">🧪 10-Minute Verification Window Simulation</span>
+              <div class="checkin-preview-actions">
+                <span class="coming-soon-pill">Coming Soon</span>
+                <button type="button" class="listen-btn" onclick="event.stopPropagation(); closeFaqSim('simCard-faq6')">✕ Close</button>
+              </div>
+            </div>
+            <p class="checkin-preview-desc">Interactive timeline simulation showing how the 10-minute verification countdown works alongside accomplice check-in barriers and floor-mat triggers to deter short-window bypass attempts.</p>
+          </div>
+
+          <div class="action-row">
+            <div class="action-group">
+              <button class="sim-inline-btn" type="button" onclick="event.stopPropagation(); toggleFaqSim('simCard-faq6')">🧪 Try 10-Minute Window Simulation</button>
+            </div>
+            <button class="listen-btn" type="button" onclick="event.stopPropagation(); toggleReadFaq(this)">🔊 Listen</button>
+          </div>
+        </div>
+      </details>
+
+      <!-- FAQ 7 -->
+      <details class="faq-item" name="faq-accordion">
+        <summary class="faq-question">
+          <span class="faq-q-left">
+            <span class="faq-q-text">Q. What is the staff procedure if the person playing at the machine does not match the person checked in to that session?</span>
+          </span>
+          <span class="faq-q-controls">
+            <button class="listen-btn" type="button" onclick="event.preventDefault(); event.stopPropagation(); toggleReadFaq(this)">🔊 Listen</button>
+            <span class="faq-icon">+</span>
+          </span>
+        </summary>
+        <div class="faq-answer">
+          <div class="faq-a-text">
+            <p>A. When a staff member spots a mismatch between the person at the machine and the checked-in photo on their system, they follow a safe, non-confrontational procedure:</p>
+            <ol>
+              <li><strong>Lock the machine remotely:</strong> Staff lock the terminal straight from their staff device so play stops immediately—avoiding the need to approach or confront anyone on the gaming floor, while keeping any active balance safely protected.</li>
+              <li><strong>Require the player to come to Reception:</strong> Because the terminal is locked, the player must step away from the machine and approach the Reception desk to enquire what has happened—a built-in deterrent in itself for anyone attempting to bypass a check-in or self-exclusion.</li>
+              <li><strong>Verify identity at Reception:</strong> At the desk, staff check the person's identity and check-in status. If they are self-excluded, the system flags them immediately and staff follow standard venue self-exclusion protocol—supporting them to leave the premises and logging the breach. Any remaining balance on the locked session can only be claimed by the verified, rightful account holder—another deterrent built straight into the system, removing any incentive for someone else to play on the account.</li>
+              <li><strong>Log the account-sharing incident:</strong> Staff record the mismatch against the original checked-in account so management can apply the appropriate account-sharing action to the account holder.</li>
+            </ol>
+          </div>
+
+          <div id="simCard-faq7" class="checkin-preview-card" aria-live="polite">
+            <div class="checkin-preview-top">
+              <span class="checkin-preview-name">🧪 Remote-Lock &amp; Reception Procedure Simulation</span>
+              <div class="checkin-preview-actions">
+                <span class="coming-soon-pill">Coming Soon</span>
+                <button type="button" class="listen-btn" onclick="event.stopPropagation(); closeFaqSim('simCard-faq7')">✕ Close</button>
+              </div>
+            </div>
+            <p class="checkin-preview-desc">Interactive staff-device walkthrough showing how a terminal is remotely locked without floor confrontation, directing the player to Reception where identity, exclusion status, and rightful balance ownership are verified.</p>
+          </div>
+
+          <div class="action-row">
+            <div class="action-group">
+              <button class="sim-inline-btn" type="button" onclick="event.stopPropagation(); toggleFaqSim('simCard-faq7')">🧪 Try Remote-Lock Procedure Simulation</button>
+            </div>
+            <button class="listen-btn" type="button" onclick="event.stopPropagation(); toggleReadFaq(this)">🔊 Listen</button>
+          </div>
+        </div>
+      </details>
+
+      <!-- FAQ 8 -->
+      <details class="faq-item" name="faq-accordion">
+        <summary class="faq-question">
+          <span class="faq-q-left">
+            <span class="faq-q-text">Q. What is the consequence for anyone found to be sharing their account?</span>
+          </span>
+          <span class="faq-q-controls">
+            <button class="listen-btn" type="button" onclick="event.preventDefault(); event.stopPropagation(); toggleReadFaq(this)">🔊 Listen</button>
+            <span class="faq-icon">+</span>
+          </span>
+        </summary>
+        <div class="faq-answer">
+          <div class="faq-a-text">
+            <p>A. Account sharing undermines the venue's player-protection safeguards, so a strict two-step policy applies to both members and guests—as agreed to when completing venue check-in or membership registration terms and conditions:</p>
+            <ol>
+              <li><strong>First incident — Formal first and final warning:</strong> On a first recorded account-sharing breach, a formal first and final warning is logged against the customer's profile and explained to them.</li>
+              <li><strong>Second incident — 12-month venue ban:</strong> If a second account-sharing breach is recorded, the individual is banned from that venue and added to the venue's banned customer list for 12 months—blocking any future member or guest check-in.</li>
+            </ol>
+          </div>
+
+          <div id="simCard-faq8" class="checkin-preview-card" aria-live="polite">
+            <div class="checkin-preview-top">
+              <span class="checkin-preview-name">🧪 Two-Step Account-Sharing Policy Simulation</span>
+              <div class="checkin-preview-actions">
+                <span class="coming-soon-pill">Coming Soon</span>
+                <button type="button" class="listen-btn" onclick="event.stopPropagation(); closeFaqSim('simCard-faq8')">✕ Close</button>
+              </div>
+            </div>
+            <p class="checkin-preview-desc">Interactive compliance simulation illustrating how a first account-sharing breach records a formal first and final warning on a member or guest profile, and a second breach triggers an automatic 12-month venue ban.</p>
+          </div>
+
+          <div class="action-row">
+            <div class="action-group">
+              <button class="sim-inline-btn" type="button" onclick="event.stopPropagation(); toggleFaqSim('simCard-faq8')">🧪 Try Account-Sharing Policy Simulation</button>
+            </div>
+            <button class="listen-btn" type="button" onclick="event.stopPropagation(); toggleReadFaq(this)">🔊 Listen</button>
+          </div>
+        </div>
+      </details>
+
+      <!-- FAQ 9 -->
+      <details class="faq-item" name="faq-accordion">
+        <summary class="faq-question">
+          <span class="faq-q-left">
+            <span class="faq-q-text">Q. How does Guest Check-In verify that a brand-new visitor is 18 or over without turning into heavy registration?</span>
+          </span>
+          <span class="faq-q-controls">
+            <button class="listen-btn" type="button" onclick="event.preventDefault(); event.stopPropagation(); toggleReadFaq(this)">🔊 Listen</button>
+            <span class="faq-icon">+</span>
+          </span>
+        </summary>
+        <div class="faq-answer">
+          <p class="faq-a-text">A. By combining a <strong>PIN-locked screen</strong> with <strong>facial age estimation</strong> and <strong>Challenge 25</strong> at the check-in gate. Because every slot terminal remains locked until a valid PIN is entered, an underage visitor cannot slip onto a machine unnoticed—they have to pass check-in first. During Guest Check-In, the camera runs a sub-second age estimate alongside the self-exclusion check: visitors who clearly appear 25 or older receive their PIN immediately with zero friction, while anyone estimated under 25 has their PIN held until staff verify valid photo ID under Challenge 25.</p>
+
+          <div id="simCard-faq9" class="checkin-preview-card" aria-live="polite">
+            <div class="checkin-preview-top">
+              <span class="checkin-preview-name">🧪 Age Estimation, Challenge 25 &amp; PIN-Locked Screen Simulation</span>
+              <div class="checkin-preview-actions">
+                <span class="coming-soon-pill">Coming Soon</span>
+                <button type="button" class="listen-btn" onclick="event.stopPropagation(); closeFaqSim('simCard-faq9')">✕ Close</button>
+              </div>
+            </div>
+            <p class="checkin-preview-desc">Interactive walkthrough showing how terminals stay PIN-locked until check-in is cleared—using sub-second facial age estimation at the kiosk to issue a PIN immediately for visitors estimated 25+, while holding the PIN for a staff Challenge 25 photo ID check whenever someone appears under 25.</p>
+          </div>
+
+          <div class="action-row">
+            <div class="action-group">
+              <button class="sim-inline-btn" type="button" onclick="event.stopPropagation(); toggleFaqSim('simCard-faq9')">🧪 Try Age Estimation &amp; Challenge 25 Simulation</button>
+            </div>
+            <button class="listen-btn" type="button" onclick="event.stopPropagation(); toggleReadFaq(this)">🔊 Listen</button>
+          </div>
+        </div>
+      </details>
+
+    </section>
+  </main>
+
+  <script>
+    let activeListenItem = null;
+    let portalSimBuilt = false;
+    let latestCertData = null;
+    let activeCheckinMode = null;
+
+    // Auto-close other open FAQs (fallback for older browsers + stop active speech on collapse)
+    document.querySelectorAll('.faq-item').forEach((detailsEl) => {
+      detailsEl.addEventListener('toggle', () => {
+        if (detailsEl.open) {
+          document.querySelectorAll('.faq-item[open]').forEach((otherEl) => {
+            if (otherEl !== detailsEl) {
+              otherEl.removeAttribute('open');
+            }
+          });
+        } else if (activeListenItem === detailsEl && 'speechSynthesis' in window) {
+          window.speechSynthesis.cancel();
+          resetAllListenButtons();
+        }
+      });
+    });
+
+    function toggleFaqSim(cardId) {
+      const card = document.getElementById(cardId);
+      if (!card) return;
+      card.style.display = card.style.display === 'block' ? 'none' : 'block';
+    }
+
+    function closeFaqSim(cardId) {
+      const card = document.getElementById(cardId);
+      if (card) card.style.display = 'none';
+    }
+
+    const CHECKIN_SIM_MODES = {
+      'kiosk-guest': {
+        title: 'Kiosk — Guest Check-In',
+        desc: 'Interactive walkthrough showing how a non-member completes a quick guest check-in at an on-site kiosk, agrees to venue terms, and is automatically screened against self-exclusion and banned lists.'
+      },
+      'kiosk-member': {
+        title: 'Kiosk — Members Check-In',
+        desc: 'Interactive walkthrough showing how a registered member signs in at an on-site kiosk using their membership credentials and PIN to start a verified venue session.'
+      },
+      'reception-guest': {
+        title: 'Reception — Guest Check-In',
+        desc: 'Interactive walkthrough showing how Reception staff check in a first-time or occasional guest at the desk, capture verification details, and clear them for terminal access.'
+      },
+      'reception-member': {
+        title: 'Reception — Members Check-In',
+        desc: 'Interactive walkthrough showing how Reception staff verify and check in an existing member at the desk in seconds.'
+      },
+      'mobile-member': {
+        title: 'Mobile — Members Log-In',
+        desc: 'Interactive walkthrough showing how registered members log in straight from their own mobile phone upon arrival—keeping mobile streamlined exclusively for members.'
+      }
+    };
+
+    function closeCheckinSim() {
+      const card = document.getElementById('checkinPreviewCard');
+      if (card) card.style.display = 'none';
+      activeCheckinMode = null;
+    }
+
+    function activateCheckinSim() {
+      const select = document.getElementById('checkinModeSelect');
+      const card = document.getElementById('checkinPreviewCard');
+      const nameEl = document.getElementById('checkinPreviewName');
+      const descEl = document.getElementById('checkinPreviewDesc');
+      if (!select || !card || !nameEl || !descEl) return;
+
+      if (card.style.display === 'block' && activeCheckinMode === select.value) {
+        closeCheckinSim();
+        return;
+      }
+
+      const selected = CHECKIN_SIM_MODES[select.value];
+      if (!selected) return;
+
+      activeCheckinMode = select.value;
+      nameEl.textContent = selected.title;
+      descEl.textContent = selected.desc;
+      card.style.display = 'block';
+    }
+
+    const PORTAL_CHANNELS = [
+      'Adult Gaming Centres (AGCs)',
+      'Bookmakers / Betting Shops',
+      'Casinos',
+      'Bingo Halls',
+      'High Street Machines & Pubs',
+      'Family Entertainment Centres (FECs)',
+      'Online Operators (National Portal)',
+      'Device-Blocking Software',
+      'Payment / Bank Blocks'
+    ];
+
+    function formatUkDate(isoDate) {
+      const match = /^(\d{4})-(\d{2})-(\d{2})$/.exec(String(isoDate || '').trim());
+      if (!match) return isoDate || 'Not provided';
+      return `${match[3]}/${match[2]}/${match[1]} (${isoDate})`;
+    }
+
+    function pdfEsc(str) {
+      return String(str || '')
+        .replace(/[\u2013\u2014]/g, '-')
+        .replace(/[\u2018\u2019]/g, "'")
+        .replace(/[\u201C\u201D]/g, '"')
+        .replace(/[^\x20-\x7E]/g, '')
+        .replace(/\\/g, '\\\\')
+        .replace(/\(/g, '\\(')
+        .replace(/\)/g, '\\)');
+    }
+
+    function wrapPdfLines(text, maxChars) {
+      const words = String(text || '').split(/\s+/).filter(Boolean);
+      const lines = [];
+      let current = '';
+
+      words.forEach((word) => {
+        const next = current ? current + ' ' + word : word;
+        if (next.length <= maxChars) {
+          current = next;
+        } else {
+          if (current) lines.push(current);
+          current = word;
+        }
+      });
+
+      if (current) lines.push(current);
+      return lines.length ? lines : [''];
+    }
+
+    function buildCertificatePdfBlob(data) {
+      const ops = [];
+      let y = 780;
+
+      function addLine(text, fontSize, isBold, colorRgb, xPos) {
+        const fontName = isBold ? '/F2' : '/F1';
+        const rgb = colorRgb || '0.06 0.09 0.13';
+        const x = xPos || 50;
+        ops.push('BT ' + fontName + ' ' + fontSize + ' Tf ' + rgb + ' rg 1 0 0 1 ' + x + ' ' + y + ' Tm (' + pdfEsc(text) + ') Tj ET');
+      }
+
+      addLine('SIMULATION / EDUCATIONAL DEMONSTRATION ONLY - NOT A VALID EXCLUSION RECORD', 9, true, '0.65 0.25 0.05');
+      y -= 26;
+      addLine('Simulated Self-Exclusion Certificate', 20, true, '0.06 0.09 0.13');
+      y -= 20;
+      addLine('Reference: ' + data.refCode + '   |   Generated: ' + data.issuedDate, 10, false, '0.35 0.42 0.50');
+      y -= 14;
+      ops.push('0.78 0.82 0.86 RG 1 w 50 ' + y + ' m 545 ' + y + ' l S');
+      y -= 24;
+
+      addLine('Applicant Details (Simulated)', 13, true);
+      y -= 18;
+      addLine('Full Name: ' + data.name, 11, false);
+      y -= 16;
+      addLine('Date of Birth: ' + formatUkDate(data.dob), 11, false);
+      y -= 16;
+      addLine('Postcode / Area: ' + data.postcode, 11, false);
+      y -= 16;
+      addLine('Selected Duration: ' + data.duration, 11, true);
+      y -= 24;
+
+      addLine('Selected Channels for Simulated Routing:', 13, true);
+      y -= 18;
+
+      data.channels.forEach((channel) => {
+        wrapPdfLines('- ' + channel, 74).forEach((lineText) => {
+          if (y < 95) return;
+          addLine(lineText, 11, false);
+          y -= 16;
+        });
+      });
+
+      y = Math.min(y - 12, 85);
+      if (y < 45) y = 45;
+      ops.push('0.78 0.82 0.86 RG 1 w 50 ' + (y + 14) + ' m 545 ' + (y + 14) + ' l S');
+      wrapPdfLines(
+        'Created by the Unified Self-Exclusion Portal simulation to illustrate how a single intake request could route across channels. No personal data was transmitted or stored.',
+        85
+      ).forEach((lineText) => {
+        addLine(lineText, 9, false, '0.40 0.46 0.52');
+        y -= 12;
+      });
+
+      const contentStream = ops.join('\n');
+      const streamLength = new TextEncoder().encode(contentStream).length;
+
+      const objects = [
+        '1 0 obj\n<< /Type /Catalog /Pages 2 0 R >>\nendobj\n',
+        '2 0 obj\n<< /Type /Pages /Kids [3 0 R] /Count 1 >>\nendobj\n',
+        '3 0 obj\n<< /Type /Page /Parent 2 0 R /MediaBox [0 0 595 842] /Resources << /Font << /F1 4 0 R /F2 5 0 R >> >> /Contents 6 0 R >>\nendobj\n',
+        '4 0 obj\n<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica >>\nendobj\n',
+        '5 0 obj\n<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica-Bold >>\nendobj\n',
+        '6 0 obj\n<< /Length ' + streamLength + ' >>\nstream\n' + contentStream + '\nendstream\nendobj\n'
+      ];
+
+      let pdf = '%PDF-1.4\n';
+      const offsets = [0];
+
+      objects.forEach((obj) => {
+        offsets.push(new TextEncoder().encode(pdf).length);
+        pdf += obj;
+      });
+
+      const xrefStart = new TextEncoder().encode(pdf).length;
+      pdf += 'xref\n0 ' + (objects.length + 1) + '\n';
+      pdf += '0000000000 65535 f \n';
+
+      for (let i = 1; i < offsets.length; i++) {
+        pdf += String(offsets[i]).padStart(10, '0') + ' 00000 n \n';
+      }
+
+      pdf += 'trailer\n<< /Size ' + (objects.length + 1) + ' /Root 1 0 R >>\nstartxref\n' + xrefStart + '\n%%EOF';
+
+      return new Blob([pdf], { type: 'application/pdf' });
+    }
+
+    function renderPortalSim() {
+      const mount = document.getElementById('portalSimMount');
+      if (!mount || portalSimBuilt) return;
+
+      mount.innerHTML = '';
+
+      const heading = document.createElement('h3');
+      heading.textContent = 'Unified Self-Exclusion Portal';
+      mount.appendChild(heading);
+
+      const sub = document.createElement('p');
+      sub.className = 'sim-embed-sub';
+      sub.textContent = 'Interactive Simulation - Choose channels and download a simulated PDF certificate';
+      mount.appendChild(sub);
+
+      const notice = document.createElement('div');
+      notice.className = 'sim-embed-notice';
+      notice.innerHTML = '<strong>Simulation Only:</strong> Educational demo showing single-portal routing. No personal data is stored or sent anywhere.';
+      mount.appendChild(notice);
+
+      const form = document.createElement('form');
+
+      const fs1 = document.createElement('fieldset');
+      const leg1 = document.createElement('legend');
+      leg1.textContent = '1. Applicant Details (Demo)';
+      fs1.appendChild(leg1);
+
+      const nameLabel = document.createElement('label');
+      nameLabel.className = 'field-label';
+      nameLabel.htmlFor = 'simNameInput';
+      nameLabel.textContent = 'Full Name';
+      const nameInput = document.createElement('input');
+      nameInput.type = 'text';
+      nameInput.id = 'simNameInput';
+      nameInput.placeholder = 'e.g. Alex Taylor';
+      nameInput.required = true;
+      fs1.appendChild(nameLabel);
+      fs1.appendChild(nameInput);
+
+      const dobLabel = document.createElement('label');
+      dobLabel.className = 'field-label';
+      dobLabel.htmlFor = 'simDobInput';
+      dobLabel.textContent = 'Date of Birth';
+      const dobInput = document.createElement('input');
+      dobInput.type = 'date';
+      dobInput.id = 'simDobInput';
+      dobInput.required = true;
+      fs1.appendChild(dobLabel);
+      fs1.appendChild(dobInput);
+
+      const pcLabel = document.createElement('label');
+      pcLabel.className = 'field-label';
+      pcLabel.htmlFor = 'simPostcodeInput';
+      pcLabel.textContent = 'Postcode / Area';
+      const pcInput = document.createElement('input');
+      pcInput.type = 'text';
+      pcInput.id = 'simPostcodeInput';
+      pcInput.placeholder = 'e.g. NE8';
+      fs1.appendChild(pcLabel);
+      fs1.appendChild(pcInput);
+
+      form.appendChild(fs1);
+
+      const fs2 = document.createElement('fieldset');
+      const leg2 = document.createElement('legend');
+      leg2.textContent = '2. Channels to Include';
+      fs2.appendChild(leg2);
+
+      const grid = document.createElement('div');
+      grid.className = 'sim-channel-grid';
+
+      const allRow = document.createElement('label');
+      allRow.className = 'sim-channel-label';
+      const allCb = document.createElement('input');
+      allCb.type = 'checkbox';
+      const allStrong = document.createElement('strong');
+      allStrong.textContent = 'All Gambling Channels';
+      allRow.appendChild(allCb);
+      allRow.appendChild(allStrong);
+      grid.appendChild(allRow);
+
+      const itemCheckboxes = [];
+      PORTAL_CHANNELS.forEach((ch) => {
+        const lbl = document.createElement('label');
+        lbl.className = 'sim-channel-label';
+        const cb = document.createElement('input');
+        cb.type = 'checkbox';
+        cb.value = ch;
+        itemCheckboxes.push(cb);
+        lbl.appendChild(cb);
+        lbl.appendChild(document.createTextNode(' ' + ch));
+        grid.appendChild(lbl);
+      });
+
+      allCb.addEventListener('change', () => {
+        itemCheckboxes.forEach((cb) => {
+          cb.checked = allCb.checked;
+        });
+      });
+
+      fs2.appendChild(grid);
+      form.appendChild(fs2);
+
+      const fs3 = document.createElement('fieldset');
+      const leg3 = document.createElement('legend');
+      leg3.textContent = '3. Exclusion Period';
+      fs3.appendChild(leg3);
+
+      const durLabel = document.createElement('label');
+      durLabel.className = 'field-label';
+      durLabel.htmlFor = 'simDurationSelect';
+      durLabel.textContent = 'Duration';
+      const durSelect = document.createElement('select');
+      durSelect.id = 'simDurationSelect';
+      ['6 months', '1 year', '5 years', 'Indefinite'].forEach((val) => {
+        const opt = document.createElement('option');
+        opt.value = val;
+        opt.textContent = val;
+        if (val === '5 years') opt.selected = true;
+        durSelect.appendChild(opt);
+      });
+      fs3.appendChild(durLabel);
+      fs3.appendChild(durSelect);
+      form.appendChild(fs3);
+
+      const submitBtn = document.createElement('button');
+      submitBtn.type = 'submit';
+      submitBtn.className = 'sim-submit-btn';
+      submitBtn.textContent = 'Simulate Self-Exclusion Routing';
+      form.appendChild(submitBtn);
+
+      const confirmBox = document.createElement('div');
+      confirmBox.className = 'sim-confirm-box';
+      confirmBox.setAttribute('aria-live', 'polite');
+
+      const confirmTitle = document.createElement('h4');
+      confirmTitle.textContent = 'Simulated Exclusion Recorded';
+      const confirmSummary = document.createElement('p');
+      confirmSummary.style.fontSize = '0.9rem';
+      const confirmList = document.createElement('ul');
+
+      const pdfBtn = document.createElement('button');
+      pdfBtn.type = 'button';
+      pdfBtn.className = 'sim-pdf-btn';
+      pdfBtn.textContent = '📄 Download Simulated Certificate (PDF)';
+      pdfBtn.addEventListener('click', () => {
+        if (!latestCertData) return;
+        const blob = buildCertificatePdfBlob(latestCertData);
+        const url = URL.createObjectURL(blob);
+        const a = document.createElement('a');
+        a.href = url;
+        a.download = 'simulated-self-exclusion-certificate-' + latestCertData.refCode + '.pdf';
+        document.body.appendChild(a);
+        a.click();
+        document.body.removeChild(a);
+        setTimeout(() => URL.revokeObjectURL(url), 1000);
+      });
+
+      confirmBox.appendChild(confirmTitle);
+      confirmBox.appendChild(confirmSummary);
+      confirmBox.appendChild(confirmList);
+      confirmBox.appendChild(pdfBtn);
+
+      form.addEventListener('submit', (e) => {
+        e.preventDefault();
+        const name = nameInput.value.trim();
+        const dob = dobInput.value;
+        const postcode = pcInput.value.trim() || 'Not provided';
+        const duration = durSelect.value;
+        const picked = itemCheckboxes.filter((cb) => cb.checked).map((cb) => cb.value);
+        const channels = allCb.checked
+          ? ['All Gambling Channels (Land-based, Online, Blocking & Payment Tools)']
+          : picked;
+
+        if (!channels.length) {
+          alert('Please select at least one gambling channel to simulate.');
+          return;
+        }
+
+        const refCode = 'SIM-' + Math.floor(100000 + Math.random() * 900000);
+        const issuedDate = new Date().toLocaleString('en-GB');
+
+        latestCertData = {
+          refCode,
+          issuedDate,
+          name,
+          dob,
+          postcode,
+          duration,
+          channels
+        };
+
+        confirmSummary.textContent = name + ' - Demo reference ' + refCode + ' set for ' + duration + '.';
+        confirmList.innerHTML = '';
+        channels.forEach((ch) => {
+          const li = document.createElement('li');
+          li.textContent = 'Routed to: ' + ch;
+          confirmList.appendChild(li);
+        });
+
+        confirmBox.style.display = 'block';
+      });
+
+      mount.appendChild(form);
+      mount.appendChild(confirmBox);
+      portalSimBuilt = true;
+    }
+
+    function togglePortalSim() {
+      const wrap = document.getElementById('portalSimContainer');
+      if (!wrap) return;
+
+      const isHidden = wrap.style.display === 'none';
+      if (isHidden) {
+        renderPortalSim();
+        wrap.style.display = 'block';
+      } else {
+        wrap.style.display = 'none';
+      }
+    }
+
+    function setItemListenState(item, isSpeaking) {
+      if (!item) return;
+      item.querySelectorAll('.listen-btn').forEach((btn) => {
+        btn.classList.toggle('speaking', isSpeaking);
+        btn.textContent = isSpeaking ? '⏹ Stop' : '🔊 Listen';
+      });
+    }
+
+    function resetAllListenButtons() {
+      if (activeListenItem) {
+        setItemListenState(activeListenItem, false);
+        activeListenItem = null;
+      }
+      document.querySelectorAll('.faq-item .listen-btn').forEach((btn) => {
+        btn.classList.remove('speaking');
+        btn.textContent = '🔊 Listen';
+      });
+    }
+
+    function toggleReadFaq(btn) {
+      if (!('speechSynthesis' in window)) {
+        alert('Sorry, text-to-speech is not supported in this browser.');
+        return;
+      }
+
+      const item = btn.closest('.faq-item');
+      if (!item) return;
+
+      const wasSpeakingThis = activeListenItem === item && window.speechSynthesis.speaking;
+      window.speechSynthesis.cancel();
+      resetAllListenButtons();
+
+      if (wasSpeakingThis) return;
+
+      const qEl = item.querySelector('.faq-q-text');
+      const aEl = item.querySelector('.faq-a-text');
+      const qText = (qEl ? qEl.innerText : '') || '';
+      const aText = (aEl ? aEl.innerText : '') || '';
+
+      const cleanQ = qText.replace(/^(Q\.|Scenario:)\s*/i, '').trim();
+      const cleanA = aText.replace(/^\s*A\.\s*/i, '').trim();
+
+      const isExpanded = item.hasAttribute('open');
+      const speechText = isExpanded ? cleanA : cleanQ;
+      if (!speechText) return;
+
+      const utterance = new SpeechSynthesisUtterance(speechText);
+      utterance.lang = 'en-GB';
+      utterance.rate = 0.98;
+
+      activeListenItem = item;
+      setItemListenState(item, true);
+
+      utterance.onend = () => {
+        if (activeListenItem === item) {
+          setItemListenState(item, false);
+          activeListenItem = null;
+        }
+      };
+      utterance.onerror = () => {
+        if (activeListenItem === item) {
+          setItemListenState(item, false);
+          activeListenItem = null;
+        }
+      };
+
+      window.speechSynthesis.speak(utterance);
+    }
+
+    window.addEventListener('beforeunload', () => {
+      if ('speechSynthesis' in window) window.speechSynthesis.cancel();
+    });
+  </script>
+
+</body>
+</html>
