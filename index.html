@@ -240,12 +240,136 @@
       color: var(--text-primary);
     }
 
+    /* Check-in Simulation Launcher (FAQ 2) */
+    .checkin-launcher {
+      margin-top: 16px;
+      padding: 14px 16px;
+      border-radius: 12px;
+      background: rgba(9, 14, 26, 0.72);
+      border: 1px solid rgba(6, 182, 212, 0.32);
+    }
+
+    .checkin-launcher-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 10px;
+    }
+
+    .checkin-launcher-title {
+      font-family: var(--font-mono);
+      font-size: 0.76rem;
+      font-weight: 800;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+      color: #67e8f9;
+    }
+
+    .coming-soon-pill {
+      font-family: var(--font-mono);
+      font-size: 0.68rem;
+      font-weight: 800;
+      letter-spacing: 0.05em;
+      text-transform: uppercase;
+      color: var(--amber-light);
+      background: rgba(245, 158, 11, 0.15);
+      border: 1px solid rgba(245, 158, 11, 0.45);
+      padding: 3px 9px;
+      border-radius: 999px;
+    }
+
+    .checkin-controls {
+      display: flex;
+      align-items: stretch;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+
+    .checkin-select {
+      flex: 1 1 250px;
+      min-width: 0;
+      padding: 9px 12px;
+      border-radius: 9px;
+      border: 1px solid rgba(148, 163, 184, 0.35);
+      background: #0f172a;
+      color: var(--text-primary);
+      font-family: var(--font-sans);
+      font-size: 0.88rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: border-color 0.15s ease;
+    }
+
+    .checkin-select:focus {
+      outline: none;
+      border-color: var(--cyan);
+    }
+
+    .activate-btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      padding: 9px 18px;
+      border-radius: 9px;
+      border: 1px solid rgba(245, 158, 11, 0.55);
+      background: linear-gradient(135deg, rgba(245, 158, 11, 0.24), rgba(245, 158, 11, 0.12));
+      color: var(--amber-light);
+      font-family: var(--font-mono);
+      font-size: 0.8rem;
+      font-weight: 800;
+      letter-spacing: 0.03em;
+      cursor: pointer;
+      transition: background 0.15s ease, border-color 0.15s ease, transform 0.1s ease;
+    }
+
+    .activate-btn:hover {
+      background: rgba(245, 158, 11, 0.32);
+      border-color: var(--amber);
+    }
+
+    .activate-btn:active {
+      transform: scale(0.97);
+    }
+
+    .checkin-preview-card {
+      display: none;
+      margin-top: 12px;
+      padding: 12px 14px;
+      border-radius: 10px;
+      background: rgba(15, 23, 42, 0.9);
+      border: 1px dashed rgba(245, 158, 11, 0.45);
+      font-size: 0.86rem;
+    }
+
+    .checkin-preview-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 4px;
+    }
+
+    .checkin-preview-name {
+      font-weight: 800;
+      color: var(--amber-light);
+    }
+
+    .checkin-preview-desc {
+      color: var(--text-muted);
+      line-height: 1.45;
+    }
+
+    /* Portal Simulation (FAQ 1) */
     .sim-embed-wrap {
       margin-top: 14px;
       border: 1px solid rgba(6, 182, 212, 0.45);
       border-radius: 14px;
       overflow: hidden;
-      background: #0b1320;
+      background: #0f1720;
     }
 
     .sim-embed-bar {
@@ -261,12 +385,135 @@
       color: #67e8f9;
     }
 
-    .sim-embed-frame {
+    .sim-embed-body {
+      padding: 16px;
+      color: #f2f6f9;
+    }
+
+    .sim-embed-body h3 {
+      margin: 0 0 4px;
+      color: #fde68a;
+      font-size: 1.2rem;
+    }
+
+    .sim-embed-sub {
+      color: #a9c7da;
+      font-size: 0.88rem;
+      margin-bottom: 12px;
+    }
+
+    .sim-embed-notice {
+      background: #12202d;
+      border-left: 4px solid #4fc3f7;
+      padding: 10px 12px;
+      border-radius: 8px;
+      font-size: 0.83rem;
+      color: #cfe3f0;
+      margin-bottom: 14px;
+    }
+
+    .sim-embed-body fieldset {
+      border: 1px solid #334b5f;
+      border-radius: 12px;
+      padding: 12px 14px;
+      margin-bottom: 14px;
+      background: rgba(22, 36, 50, 0.45);
+    }
+
+    .sim-embed-body legend {
+      font-weight: 700;
+      padding: 0 6px;
+      font-size: 0.9rem;
+      color: #e2f1f8;
+    }
+
+    .sim-embed-body label.field-label {
       display: block;
+      margin: 10px 0 4px;
+      font-size: 0.86rem;
+      font-weight: 600;
+    }
+
+    .sim-embed-body label.field-label:first-child {
+      margin-top: 0;
+    }
+
+    .sim-embed-body input[type="text"],
+    .sim-embed-body input[type="date"],
+    .sim-embed-body select {
       width: 100%;
-      height: 680px;
-      border: 0;
-      background: #0f1720;
+      padding: 9px 11px;
+      border-radius: 8px;
+      border: 1px solid #4a5f72;
+      background: #162432;
+      color: #f2f6f9;
+      font-size: 0.9rem;
+      font-family: inherit;
+    }
+
+    .sim-channel-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+      gap: 8px;
+      margin-top: 6px;
+    }
+
+    .sim-channel-label {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      background: #162432;
+      border: 1px solid rgba(148, 163, 184, 0.16);
+      padding: 8px 10px;
+      border-radius: 8px;
+      cursor: pointer;
+      font-size: 0.85rem;
+    }
+
+    .sim-submit-btn {
+      width: 100%;
+      padding: 11px 16px;
+      font-size: 0.95rem;
+      font-weight: 700;
+      border: none;
+      border-radius: 10px;
+      background: linear-gradient(45deg, #4fc3f7, #2a9df4);
+      color: #0b1a24;
+      cursor: pointer;
+      font-family: inherit;
+    }
+
+    .sim-confirm-box {
+      display: none;
+      margin-top: 14px;
+      padding: 14px;
+      border-radius: 12px;
+      background: rgba(16, 42, 56, 0.9);
+      border: 1px solid #4fc3f7;
+    }
+
+    .sim-confirm-box h4 {
+      color: #7dd3fc;
+      margin-bottom: 6px;
+      font-size: 1rem;
+    }
+
+    .sim-confirm-box ul {
+      margin: 8px 0 0 18px;
+      font-size: 0.88rem;
+    }
+
+    .sim-pdf-btn {
+      margin-top: 12px;
+      padding: 9px 14px;
+      font-size: 0.86rem;
+      font-weight: 700;
+      border-radius: 8px;
+      border: 1px solid #4fc3f7;
+      background: rgba(79, 195, 247, 0.15);
+      color: #bae6fd;
+      cursor: pointer;
+      font-family: inherit;
     }
 
     .action-row {
@@ -359,14 +606,14 @@
           <div id="portalSimContainer" class="sim-embed-wrap" style="display: none;">
             <div class="sim-embed-bar">
               <span>🧪 UNIFIED SELF-EXCLUSION PORTAL SIMULATION (DEMO)</span>
-              <button type="button" class="listen-btn" onclick="togglePortalSim(this)">✕ Hide</button>
+              <button type="button" class="listen-btn" onclick="event.stopPropagation(); togglePortalSim()">✕ Hide</button>
             </div>
-            <iframe id="portalSimFrame" class="sim-embed-frame" title="Unified Self-Exclusion Portal Simulation"></iframe>
+            <div id="portalSimMount" class="sim-embed-body"></div>
           </div>
 
           <div class="action-row">
             <div class="action-group">
-              <button class="sim-inline-btn" type="button" onclick="event.stopPropagation(); togglePortalSim(this)">🧪 Try Portal Simulation</button>
+              <button class="sim-inline-btn" type="button" onclick="event.stopPropagation(); togglePortalSim()">🧪 Try Portal Simulation</button>
             </div>
             <button class="listen-btn" type="button" onclick="event.stopPropagation(); toggleReadFaq(this)">🔊 Listen</button>
           </div>
@@ -385,8 +632,37 @@
           </span>
         </summary>
         <div class="faq-answer">
-          <p class="faq-a-text">A. Customers can check in at reception, via on-site kiosks, or directly on their mobile phone before accessing any slot machines.</p>
+          <p class="faq-a-text">A. Guests and members can check in at Reception or via on-site kiosks, while registered members can also log in directly on their mobile phone before accessing any slot machines.</p>
+
+          <div class="checkin-launcher">
+            <div class="checkin-launcher-header">
+              <span class="checkin-launcher-title">🖥️ Interactive Check-In Simulations</span>
+              <span class="coming-soon-pill">Coming Soon</span>
+            </div>
+            <div class="checkin-controls">
+              <select id="checkinModeSelect" class="checkin-select" aria-label="Select check-in simulation">
+                <option value="kiosk-guest">1. Kiosk — Guest Check-In (Coming Soon)</option>
+                <option value="kiosk-member">2. Kiosk — Members Check-In (Coming Soon)</option>
+                <option value="reception-guest">3. Reception — Guest Check-In (Coming Soon)</option>
+                <option value="reception-member">4. Reception — Members Check-In (Coming Soon)</option>
+                <option value="mobile-member">5. Mobile — Members Log-In (Coming Soon)</option>
+              </select>
+              <button type="button" class="activate-btn" onclick="event.stopPropagation(); activateCheckinSim()">⚡ Activate</button>
+            </div>
+            <div id="checkinPreviewCard" class="checkin-preview-card" aria-live="polite">
+              <div class="checkin-preview-top">
+                <span id="checkinPreviewName" class="checkin-preview-name"></span>
+                <div style="display: inline-flex; align-items: center; gap: 8px;">
+                  <span class="coming-soon-pill">Under Construction</span>
+                  <button type="button" class="listen-btn" onclick="event.stopPropagation(); closeCheckinSim()">✕ Close</button>
+                </div>
+              </div>
+              <p id="checkinPreviewDesc" class="checkin-preview-desc"></p>
+            </div>
+          </div>
+
           <div class="action-row">
+            <span></span>
             <button class="listen-btn" type="button" onclick="event.stopPropagation(); toggleReadFaq(this)">🔊 Listen</button>
           </div>
         </div>
@@ -406,6 +682,7 @@
         <div class="faq-answer">
           <p class="faq-a-text">A. Whenever someone self-excludes, their details and photo are uploaded to the venue's self-exclusion database. When anyone attempts to check in—whether as a guest or a member—the system automatically matches their details against those exclusion records, flagging and blocking anyone with an active exclusion before they can access a machine.</p>
           <div class="action-row">
+            <span></span>
             <button class="listen-btn" type="button" onclick="event.stopPropagation(); toggleReadFaq(this)">🔊 Listen</button>
           </div>
         </div>
@@ -425,6 +702,7 @@
         <div class="faq-answer">
           <p class="faq-a-text">A. When a customer unlocks a slot machine using their PIN, staff receive a notification to verify that the player matches the checked-in session—which they do by manually checking who is logged in on the system against the person actually sitting at the machine. Staff are also trained to watch out for whenever two or more people are at the same machine and check that everyone watching has checked in too; if a companion hasn't checked in yet, staff politely ask them to complete a guest check-in or register as a member, where any active self-exclusion is automatically flagged and blocked.</p>
           <div class="action-row">
+            <span></span>
             <button class="listen-btn" type="button" onclick="event.stopPropagation(); toggleReadFaq(this)">🔊 Listen</button>
           </div>
         </div>
@@ -452,6 +730,7 @@
             <p>In practice, pulling off this kind of relay also forces the two accomplices to make multiple trips back and forth past the Reception desk—a clear behavioural red flag that staff trained on the system are quick to spot. Where the floor pressure mat already deters seat-swapping at the terminal, venues can even choose to keep their existing self-service cash-out machines in place rather than removing them.</p>
           </div>
           <div class="action-row">
+            <span></span>
             <button class="listen-btn" type="button" onclick="event.stopPropagation(); toggleReadFaq(this)">🔊 Listen</button>
           </div>
         </div>
@@ -471,6 +750,7 @@
         <div class="faq-answer">
           <p class="faq-a-text">A. Quite a few hurdles—and even if they clear them, that narrow window is a protection in itself. Because a self-excluded person cannot check in themselves, they would first have to rely on an accomplice to check in and unlock a machine for them (which runs straight into the floor-mat and verification safeguards already covered). Even if they went to all that trouble, someone experiencing a lapse and actively attempting to bypass their own exclusion—which is far more common than many people realise—is typically looking to settle in for a proper session rather than play for just a few minutes. Knowing upfront that their play is cut short at a 10-minute maximum and that they risk being flagged by staff acts as two natural deterrents built straight into the system.</p>
           <div class="action-row">
+            <span></span>
             <button class="listen-btn" type="button" onclick="event.stopPropagation(); toggleReadFaq(this)">🔊 Listen</button>
           </div>
         </div>
@@ -498,6 +778,7 @@
             </ol>
           </div>
           <div class="action-row">
+            <span></span>
             <button class="listen-btn" type="button" onclick="event.stopPropagation(); toggleReadFaq(this)">🔊 Listen</button>
           </div>
         </div>
@@ -523,6 +804,7 @@
             </ol>
           </div>
           <div class="action-row">
+            <span></span>
             <button class="listen-btn" type="button" onclick="event.stopPropagation(); toggleReadFaq(this)">🔊 Listen</button>
           </div>
         </div>
@@ -533,296 +815,403 @@
 
   <script>
     let activeListenBtn = null;
-    let portalSimLoaded = false;
+    let portalSimBuilt = false;
+    let latestCertData = null;
+    let activeCheckinMode = null;
 
-    const PORTAL_SIM_HTML = `<!DOCTYPE html>
-<html lang="en">
-<head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <style>
-    *, *::before, *::after { box-sizing: border-box; }
-    body {
-      margin: 0;
-      padding: 1.25rem;
-      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
-      background: #0f1720;
-      color: #f2f6f9;
-      line-height: 1.5;
-    }
-    h2 { margin: 0 0 0.25rem; color: #fde68a; font-size: 1.35rem; }
-    .sub { color: #a9c7da; font-size: 0.9rem; margin: 0 0 1rem; }
-    .notice {
-      background: #12202d;
-      border-left: 4px solid #4fc3f7;
-      padding: 0.75rem 1rem;
-      border-radius: 8px;
-      font-size: 0.84rem;
-      color: #cfe3f0;
-      margin-bottom: 1.1rem;
-    }
-    fieldset {
-      border: 1px solid #334b5f;
-      border-radius: 12px;
-      padding: 1rem;
-      margin-bottom: 1.1rem;
-      background: rgba(22, 36, 50, 0.45);
-    }
-    legend { font-weight: 700; padding: 0 0.4rem; font-size: 0.92rem; color: #e2f1f8; }
-    label { display: block; margin: 0.55rem 0 0.2rem; font-size: 0.88rem; font-weight: 600; }
-    label:first-child { margin-top: 0; }
-    input[type="text"], input[type="date"], select {
-      width: 100%;
-      padding: 0.65rem 0.75rem;
-      border-radius: 8px;
-      border: 1px solid #4a5f72;
-      background: #162432;
-      color: #f2f6f9;
-      font-size: 0.92rem;
-    }
-    .grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
-      gap: 0.45rem;
-      margin-top: 0.4rem;
-    }
-    .grid label {
-      margin: 0;
-      display: flex;
-      align-items: center;
-      gap: 0.5rem;
-      background: #162432;
-      border: 1px solid rgba(148, 163, 184, 0.16);
-      padding: 0.55rem 0.7rem;
-      border-radius: 8px;
-      cursor: pointer;
-      font-weight: 500;
-      font-size: 0.86rem;
-    }
-    button.primary {
-      width: 100%;
-      padding: 0.85rem 1.2rem;
-      font-size: 0.95rem;
-      font-weight: 700;
-      border: none;
-      border-radius: 10px;
-      background: linear-gradient(45deg, #4fc3f7, #2a9df4);
-      color: #0b1a24;
-      cursor: pointer;
-    }
-    button.secondary {
-      margin-top: 0.85rem;
-      padding: 0.65rem 1rem;
-      font-size: 0.88rem;
-      font-weight: 700;
-      border-radius: 8px;
-      border: 1px solid #4fc3f7;
-      background: rgba(79, 195, 247, 0.15);
-      color: #bae6fd;
-      cursor: pointer;
-    }
-    #confirmBox {
-      display: none;
-      margin-top: 1.1rem;
-      padding: 1rem;
-      border-radius: 12px;
-      background: rgba(16, 42, 56, 0.9);
-      border: 1px solid #4fc3f7;
-    }
-    #confirmBox h3 { margin: 0 0 0.35rem; color: #7dd3fc; font-size: 1.05rem; }
-    ul { margin: 0.5rem 0 0; padding-left: 1.15rem; font-size: 0.88rem; }
-  </style>
-</head>
-<body>
-  <h2>Unified Self-Exclusion Portal</h2>
-  <p class="sub">Interactive Simulation — Choose channels and test a simulated PDF certificate</p>
-  <div class="notice"><strong>Simulation Only:</strong> Educational demo showing single-portal routing. No personal data is stored or sent anywhere.</div>
+    const CHECKIN_SIM_MODES = {
+      'kiosk-guest': {
+        title: 'Kiosk — Guest Check-In',
+        desc: 'Interactive walkthrough showing how a non-member completes a quick guest check-in at an on-site kiosk, agrees to venue terms, and is automatically screened against self-exclusion and banned lists.'
+      },
+      'kiosk-member': {
+        title: 'Kiosk — Members Check-In',
+        desc: 'Interactive walkthrough showing how a registered member signs in at an on-site kiosk using their membership credentials and PIN to start a verified venue session.'
+      },
+      'reception-guest': {
+        title: 'Reception — Guest Check-In',
+        desc: 'Interactive walkthrough showing how Reception staff check in a first-time or occasional guest at the desk, capture verification details, and clear them for terminal access.'
+      },
+      'reception-member': {
+        title: 'Reception — Members Check-In',
+        desc: 'Interactive walkthrough showing how Reception staff verify and check in an existing member at the desk in seconds.'
+      },
+      'mobile-member': {
+        title: 'Mobile — Members Log-In',
+        desc: 'Interactive walkthrough showing how registered members log in straight from their own mobile phone upon arrival—keeping mobile streamlined exclusively for members.'
+      }
+    };
 
-  <form id="simForm" onsubmit="runSim(event)">
-    <fieldset>
-      <legend>1. Applicant Details (Demo)</legend>
-      <label for="n">Full Name</label>
-      <input type="text" id="n" placeholder="e.g. Alex Taylor" required />
-      <label for="d">Date of Birth</label>
-      <input type="date" id="d" required />
-      <label for="p">Postcode / Area</label>
-      <input type="text" id="p" placeholder="e.g. NE8" />
-    </fieldset>
-
-    <fieldset>
-      <legend>2. Channels to Include</legend>
-      <div class="grid">
-        <label><input type="checkbox" id="allCh" onchange="toggleAll(this)" /> <strong>All Gambling Channels</strong></label>
-        <label><input type="checkbox" class="ch" value="Adult Gaming Centres (AGCs)" /> Adult Gaming Centres (AGCs)</label>
-        <label><input type="checkbox" class="ch" value="Bookmakers / Betting Shops" /> Bookmakers / Betting Shops</label>
-        <label><input type="checkbox" class="ch" value="Casinos" /> Casinos</label>
-        <label><input type="checkbox" class="ch" value="Bingo Halls" /> Bingo Halls</label>
-        <label><input type="checkbox" class="ch" value="High Street Machines & Pubs" /> High Street Machines &amp; Pubs</label>
-        <label><input type="checkbox" class="ch" value="Online Operators (National Portal)" /> Online Operators (National Portal)</label>
-        <label><input type="checkbox" class="ch" value="Device-Blocking Software" /> Device-Blocking Software</label>
-        <label><input type="checkbox" class="ch" value="Payment / Bank Blocks" /> Payment / Bank Blocks</label>
-      </div>
-    </fieldset>
-
-    <fieldset>
-      <legend>3. Duration</legend>
-      <label for="dur">Exclusion Period</label>
-      <select id="dur">
-        <option value="6 months">6 months</option>
-        <option value="1 year">1 year</option>
-        <option value="5 years" selected>5 years</option>
-        <option value="Indefinite">Indefinite</option>
-      </select>
-    </fieldset>
-
-    <button type="submit" class="primary">Simulate Self-Exclusion Routing</button>
-  </form>
-
-  <div id="confirmBox" aria-live="polite">
-    <h3>Simulated Exclusion Recorded</h3>
-    <p id="sumLine" style="margin:0;font-size:0.9rem;"></p>
-    <ul id="chList"></ul>
-    <button type="button" class="secondary" onclick="makePdf()">📄 Download Simulated Certificate (PDF)</button>
-  </div>
-
-  <script>
-    let certData = null;
-
-    function toggleAll(master) {
-      document.querySelectorAll('.ch').forEach((c) => { c.checked = master.checked; });
+    function closeCheckinSim() {
+      const card = document.getElementById('checkinPreviewCard');
+      if (card) card.style.display = 'none';
+      activeCheckinMode = null;
     }
 
-    function runSim(e) {
-      e.preventDefault();
-      const name = document.getElementById('n').value.trim();
-      const dob = document.getElementById('d').value;
-      const postcode = document.getElementById('p').value.trim() || 'Not provided';
-      const duration = document.getElementById('dur').value;
-      const all = document.getElementById('allCh').checked;
-      const picked = Array.from(document.querySelectorAll('.ch')).filter((c) => c.checked).map((c) => c.value);
-      const channels = all ? ['All Gambling Channels (Land-based, Online, Blocking & Payment Tools)'] : picked;
-      if (!channels.length) { alert('Select at least one channel.'); return; }
+    function activateCheckinSim() {
+      const select = document.getElementById('checkinModeSelect');
+      const card = document.getElementById('checkinPreviewCard');
+      const nameEl = document.getElementById('checkinPreviewName');
+      const descEl = document.getElementById('checkinPreviewDesc');
+      if (!select || !card || !nameEl || !descEl) return;
 
-      const refCode = 'SIM-' + Math.floor(100000 + Math.random() * 900000);
-      const issuedDate = new Date().toLocaleString('en-GB');
-      certData = { refCode, issuedDate, name, dob, postcode, duration, channels };
+      if (card.style.display === 'block' && activeCheckinMode === select.value) {
+        closeCheckinSim();
+        return;
+      }
 
-      document.getElementById('sumLine').textContent = `${name} — Demo reference ${refCode} set for ${duration}.`;
-      const ul = document.getElementById('chList');
-      ul.innerHTML = '';
-      channels.forEach((ch) => {
-        const li = document.createElement('li');
-        li.textContent = `Routed to: ${ch}`;
-        ul.appendChild(li);
+      const selected = CHECKIN_SIM_MODES[select.value];
+      if (!selected) return;
+
+      activeCheckinMode = select.value;
+      nameEl.textContent = selected.title;
+      descEl.textContent = selected.desc;
+      card.style.display = 'block';
+    }
+
+    const PORTAL_CHANNELS = [
+      'Adult Gaming Centres (AGCs)',
+      'Bookmakers / Betting Shops',
+      'Casinos',
+      'Bingo Halls',
+      'High Street Machines & Pubs',
+      'Family Entertainment Centres (FECs)',
+      'Online Operators (National Portal)',
+      'Device-Blocking Software',
+      'Payment / Bank Blocks'
+    ];
+
+    function pdfEsc(str) {
+      return String(str || '')
+        .replace(/[\u2013\u2014]/g, '-')
+        .replace(/[\u2018\u2019]/g, "'")
+        .replace(/[\u201C\u201D]/g, '"')
+        .replace(/[^\x20-\x7E]/g, '')
+        .replace(/\\/g, '\\\\')
+        .replace(/\(/g, '\\(')
+        .replace(/\)/g, '\\)');
+    }
+
+    function wrapPdfLines(text, maxChars) {
+      const words = String(text || '').split(/\s+/).filter(Boolean);
+      const lines = [];
+      let current = '';
+
+      words.forEach((word) => {
+        const next = current ? current + ' ' + word : word;
+        if (next.length <= maxChars) {
+          current = next;
+        } else {
+          if (current) lines.push(current);
+          current = word;
+        }
       });
-      document.getElementById('confirmBox').style.display = 'block';
+
+      if (current) lines.push(current);
+      return lines.length ? lines : [''];
     }
 
-    function pdfEsc(s) {
-      return String(s || '')
-        .replace(/[\\u2013\\u2014]/g, '-')
-        .replace(/[\\u2018\\u2019]/g, "'")
-        .replace(/[\\u201C\\u201D]/g, '"')
-        .replace(/[^\\x20-\\x7E]/g, '')
-        .replace(/\\\\/g, '\\\\\\\\')
-        .replace(/\\(/g, '\\\\(')
-        .replace(/\\)/g, '\\\\)');
-    }
-
-    function wrapLines(text, maxLen) {
-      const words = String(text || '').split(/\\s+/).filter(Boolean);
-      const out = [];
-      let cur = '';
-      words.forEach((w) => {
-        const next = cur ? cur + ' ' + w : w;
-        if (next.length <= maxLen) cur = next;
-        else { if (cur) out.push(cur); cur = w; }
-      });
-      if (cur) out.push(cur);
-      return out.length ? out : [''];
-    }
-
-    function makePdf() {
-      if (!certData) return;
+    function buildCertificatePdfBlob(data) {
       const ops = [];
       let y = 780;
-      const line = (txt, sz, bold, rgb, x) => {
-        ops.push(\`BT \${bold ? '/F2' : '/F1'} \${sz} Tf \${rgb || '0.06 0.09 0.13'} rg 1 0 0 1 \${x || 50} \${y} Tm (\${pdfEsc(txt)}) Tj ET\`);
-      };
 
-      line('SIMULATION / EDUCATIONAL DEMONSTRATION ONLY - NOT A VALID EXCLUSION RECORD', 9, true, '0.65 0.25 0.05');
+      function addLine(text, fontSize, isBold, colorRgb, xPos) {
+        const fontName = isBold ? '/F2' : '/F1';
+        const rgb = colorRgb || '0.06 0.09 0.13';
+        const x = xPos || 50;
+        ops.push('BT ' + fontName + ' ' + fontSize + ' Tf ' + rgb + ' rg 1 0 0 1 ' + x + ' ' + y + ' Tm (' + pdfEsc(text) + ') Tj ET');
+      }
+
+      addLine('SIMULATION / EDUCATIONAL DEMONSTRATION ONLY - NOT A VALID EXCLUSION RECORD', 9, true, '0.65 0.25 0.05');
       y -= 26;
-      line('Simulated Self-Exclusion Certificate', 20, true, '0.06 0.09 0.13');
+      addLine('Simulated Self-Exclusion Certificate', 20, true, '0.06 0.09 0.13');
       y -= 20;
-      line(\`Reference: \${certData.refCode}   |   Generated: \${certData.issuedDate}\`, 10, false, '0.35 0.42 0.50');
+      addLine('Reference: ' + data.refCode + '   |   Generated: ' + data.issuedDate, 10, false, '0.35 0.42 0.50');
       y -= 14;
-      ops.push(\`0.78 0.82 0.86 RG 1 w 50 \${y} m 545 \${y} l S\`);
+      ops.push('0.78 0.82 0.86 RG 1 w 50 ' + y + ' m 545 ' + y + ' l S');
       y -= 24;
-      line('Applicant Details (Simulated)', 13, true);
-      y -= 18;
-      line(\`Full Name: \${certData.name}\`, 11, false); y -= 16;
-      line(\`Date of Birth: \${certData.dob || 'Not provided'}\`, 11, false); y -= 16;
-      line(\`Postcode / Area: \${certData.postcode}\`, 11, false); y -= 16;
-      line(\`Selected Duration: \${certData.duration}\`, 11, true); y -= 24;
-      line('Selected Channels for Simulated Routing:', 13, true); y -= 18;
 
-      certData.channels.forEach((ch) => {
-        wrapLines('- ' + ch, 74).forEach((l) => {
+      addLine('Applicant Details (Simulated)', 13, true);
+      y -= 18;
+      addLine('Full Name: ' + data.name, 11, false);
+      y -= 16;
+      addLine('Date of Birth: ' + (data.dob || 'Not provided'), 11, false);
+      y -= 16;
+      addLine('Postcode / Area: ' + data.postcode, 11, false);
+      y -= 16;
+      addLine('Selected Duration: ' + data.duration, 11, true);
+      y -= 24;
+
+      addLine('Selected Channels for Simulated Routing:', 13, true);
+      y -= 18;
+
+      data.channels.forEach((channel) => {
+        wrapPdfLines('- ' + channel, 74).forEach((lineText) => {
           if (y < 95) return;
-          line(l, 11, false); y -= 16;
+          addLine(lineText, 11, false);
+          y -= 16;
         });
       });
 
       y = Math.min(y - 12, 85);
       if (y < 45) y = 45;
-      ops.push(\`0.78 0.82 0.86 RG 1 w 50 \${y + 14} m 545 \${y + 14} l S\`);
-      wrapLines('Created by the Unified Self-Exclusion Portal simulation. No personal data was transmitted or stored.', 85)
-        .forEach((l) => { line(l, 9, false, '0.40 0.46 0.52'); y -= 12; });
+      ops.push('0.78 0.82 0.86 RG 1 w 50 ' + (y + 14) + ' m 545 ' + (y + 14) + ' l S');
+      wrapPdfLines(
+        'Created by the Unified Self-Exclusion Portal simulation to illustrate how a single intake request could route across channels. No personal data was transmitted or stored.',
+        85
+      ).forEach((lineText) => {
+        addLine(lineText, 9, false, '0.40 0.46 0.52');
+        y -= 12;
+      });
 
-      const stream = ops.join('\\n');
-      const len = new TextEncoder().encode(stream).length;
-      const objs = [
-        '1 0 obj\\n<< /Type /Catalog /Pages 2 0 R >>\\nendobj\\n',
-        '2 0 obj\\n<< /Type /Pages /Kids [3 0 R] /Count 1 >>\\nendobj\\n',
-        '3 0 obj\\n<< /Type /Page /Parent 2 0 R /MediaBox [0 0 595 842] /Resources << /Font << /F1 4 0 R /F2 5 0 R >> >> /Contents 6 0 R >>\\nendobj\\n',
-        '4 0 obj\\n<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica >>\\nendobj\\n',
-        '5 0 obj\\n<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica-Bold >>\\nendobj\\n',
-        \`6 0 obj\\n<< /Length \${len} >>\\nstream\\n\${stream}\\nendstream\\nendobj\\n\`
+      const contentStream = ops.join('\n');
+      const streamLength = new TextEncoder().encode(contentStream).length;
+
+      const objects = [
+        '1 0 obj\n<< /Type /Catalog /Pages 2 0 R >>\nendobj\n',
+        '2 0 obj\n<< /Type /Pages /Kids [3 0 R] /Count 1 >>\nendobj\n',
+        '3 0 obj\n<< /Type /Page /Parent 2 0 R /MediaBox [0 0 595 842] /Resources << /Font << /F1 4 0 R /F2 5 0 R >> >> /Contents 6 0 R >>\nendobj\n',
+        '4 0 obj\n<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica >>\nendobj\n',
+        '5 0 obj\n<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica-Bold >>\nendobj\n',
+        '6 0 obj\n<< /Length ' + streamLength + ' >>\nstream\n' + contentStream + '\nendstream\nendobj\n'
       ];
 
-      let pdf = '%PDF-1.4\\n';
+      let pdf = '%PDF-1.4\n';
       const offsets = [0];
-      objs.forEach((o) => { offsets.push(new TextEncoder().encode(pdf).length); pdf += o; });
-      const xref = new TextEncoder().encode(pdf).length;
-      pdf += \`xref\\n0 \${objs.length + 1}\\n0000000000 65535 f \\n\`;
-      for (let i = 1; i < offsets.length; i++) pdf += \`\${String(offsets[i]).padStart(10, '0')} 00000 n \\n\`;
-      pdf += \`trailer\\n<< /Size \${objs.length + 1} /Root 1 0 R >>\\nstartxref\\n\${xref}\\n%%EOF\`;
 
-      const blob = new Blob([pdf], { type: 'application/pdf' });
-      const url = URL.createObjectURL(blob);
-      const a = document.createElement('a');
-      a.href = url;
-      a.download = \`simulated-self-exclusion-certificate-\${certData.refCode}.pdf\`;
-      document.body.appendChild(a);
-      a.click();
-      document.body.removeChild(a);
-      setTimeout(() => URL.revokeObjectURL(url), 1000);
+      objects.forEach((obj) => {
+        offsets.push(new TextEncoder().encode(pdf).length);
+        pdf += obj;
+      });
+
+      const xrefStart = new TextEncoder().encode(pdf).length;
+      pdf += 'xref\n0 ' + (objects.length + 1) + '\n';
+      pdf += '0000000000 65535 f \n';
+
+      for (let i = 1; i < offsets.length; i++) {
+        pdf += String(offsets[i]).padStart(10, '0') + ' 00000 n \n';
+      }
+
+      pdf += 'trailer\n<< /Size ' + (objects.length + 1) + ' /Root 1 0 R >>\nstartxref\n' + xrefStart + '\n%%EOF';
+
+      return new Blob([pdf], { type: 'application/pdf' });
     }
-  <\/script>
-</body>
-</html>`;
+
+    function renderPortalSim() {
+      const mount = document.getElementById('portalSimMount');
+      if (!mount || portalSimBuilt) return;
+
+      mount.innerHTML = '';
+
+      const heading = document.createElement('h3');
+      heading.textContent = 'Unified Self-Exclusion Portal';
+      mount.appendChild(heading);
+
+      const sub = document.createElement('p');
+      sub.className = 'sim-embed-sub';
+      sub.textContent = 'Interactive Simulation - Choose channels and download a simulated PDF certificate';
+      mount.appendChild(sub);
+
+      const notice = document.createElement('div');
+      notice.className = 'sim-embed-notice';
+      notice.innerHTML = '<strong>Simulation Only:</strong> Educational demo showing single-portal routing. No personal data is stored or sent anywhere.';
+      mount.appendChild(notice);
+
+      const form = document.createElement('form');
+
+      const fs1 = document.createElement('fieldset');
+      const leg1 = document.createElement('legend');
+      leg1.textContent = '1. Applicant Details (Demo)';
+      fs1.appendChild(leg1);
+
+      const nameLabel = document.createElement('label');
+      nameLabel.className = 'field-label';
+      nameLabel.htmlFor = 'simNameInput';
+      nameLabel.textContent = 'Full Name';
+      const nameInput = document.createElement('input');
+      nameInput.type = 'text';
+      nameInput.id = 'simNameInput';
+      nameInput.placeholder = 'e.g. Alex Taylor';
+      nameInput.required = true;
+      fs1.appendChild(nameLabel);
+      fs1.appendChild(nameInput);
+
+      const dobLabel = document.createElement('label');
+      dobLabel.className = 'field-label';
+      dobLabel.htmlFor = 'simDobInput';
+      dobLabel.textContent = 'Date of Birth';
+      const dobInput = document.createElement('input');
+      dobInput.type = 'date';
+      dobInput.id = 'simDobInput';
+      dobInput.required = true;
+      fs1.appendChild(dobLabel);
+      fs1.appendChild(dobInput);
+
+      const pcLabel = document.createElement('label');
+      pcLabel.className = 'field-label';
+      pcLabel.htmlFor = 'simPostcodeInput';
+      pcLabel.textContent = 'Postcode / Area';
+      const pcInput = document.createElement('input');
+      pcInput.type = 'text';
+      pcInput.id = 'simPostcodeInput';
+      pcInput.placeholder = 'e.g. NE8';
+      fs1.appendChild(pcLabel);
+      fs1.appendChild(pcInput);
+
+      form.appendChild(fs1);
+
+      const fs2 = document.createElement('fieldset');
+      const leg2 = document.createElement('legend');
+      leg2.textContent = '2. Channels to Include';
+      fs2.appendChild(leg2);
+
+      const grid = document.createElement('div');
+      grid.className = 'sim-channel-grid';
+
+      const allRow = document.createElement('label');
+      allRow.className = 'sim-channel-label';
+      const allCb = document.createElement('input');
+      allCb.type = 'checkbox';
+      const allStrong = document.createElement('strong');
+      allStrong.textContent = 'All Gambling Channels';
+      allRow.appendChild(allCb);
+      allRow.appendChild(allStrong);
+      grid.appendChild(allRow);
+
+      const itemCheckboxes = [];
+      PORTAL_CHANNELS.forEach((ch) => {
+        const lbl = document.createElement('label');
+        lbl.className = 'sim-channel-label';
+        const cb = document.createElement('input');
+        cb.type = 'checkbox';
+        cb.value = ch;
+        itemCheckboxes.push(cb);
+        lbl.appendChild(cb);
+        lbl.appendChild(document.createTextNode(' ' + ch));
+        grid.appendChild(lbl);
+      });
+
+      allCb.addEventListener('change', () => {
+        itemCheckboxes.forEach((cb) => {
+          cb.checked = allCb.checked;
+        });
+      });
+
+      fs2.appendChild(grid);
+      form.appendChild(fs2);
+
+      const fs3 = document.createElement('fieldset');
+      const leg3 = document.createElement('legend');
+      leg3.textContent = '3. Exclusion Period';
+      fs3.appendChild(leg3);
+
+      const durLabel = document.createElement('label');
+      durLabel.className = 'field-label';
+      durLabel.htmlFor = 'simDurationSelect';
+      durLabel.textContent = 'Duration';
+      const durSelect = document.createElement('select');
+      durSelect.id = 'simDurationSelect';
+      ['6 months', '1 year', '5 years', 'Indefinite'].forEach((val) => {
+        const opt = document.createElement('option');
+        opt.value = val;
+        opt.textContent = val;
+        if (val === '5 years') opt.selected = true;
+        durSelect.appendChild(opt);
+      });
+      fs3.appendChild(durLabel);
+      fs3.appendChild(durSelect);
+      form.appendChild(fs3);
+
+      const submitBtn = document.createElement('button');
+      submitBtn.type = 'submit';
+      submitBtn.className = 'sim-submit-btn';
+      submitBtn.textContent = 'Simulate Self-Exclusion Routing';
+      form.appendChild(submitBtn);
+
+      const confirmBox = document.createElement('div');
+      confirmBox.className = 'sim-confirm-box';
+      confirmBox.setAttribute('aria-live', 'polite');
+
+      const confirmTitle = document.createElement('h4');
+      confirmTitle.textContent = 'Simulated Exclusion Recorded';
+      const confirmSummary = document.createElement('p');
+      confirmSummary.style.fontSize = '0.9rem';
+      const confirmList = document.createElement('ul');
+
+      const pdfBtn = document.createElement('button');
+      pdfBtn.type = 'button';
+      pdfBtn.className = 'sim-pdf-btn';
+      pdfBtn.textContent = '📄 Download Simulated Certificate (PDF)';
+      pdfBtn.addEventListener('click', () => {
+        if (!latestCertData) return;
+        const blob = buildCertificatePdfBlob(latestCertData);
+        const url = URL.createObjectURL(blob);
+        const a = document.createElement('a');
+        a.href = url;
+        a.download = 'simulated-self-exclusion-certificate-' + latestCertData.refCode + '.pdf';
+        document.body.appendChild(a);
+        a.click();
+        document.body.removeChild(a);
+        setTimeout(() => URL.revokeObjectURL(url), 1000);
+      });
+
+      confirmBox.appendChild(confirmTitle);
+      confirmBox.appendChild(confirmSummary);
+      confirmBox.appendChild(confirmList);
+      confirmBox.appendChild(pdfBtn);
+
+      form.addEventListener('submit', (e) => {
+        e.preventDefault();
+        const name = nameInput.value.trim();
+        const dob = dobInput.value;
+        const postcode = pcInput.value.trim() || 'Not provided';
+        const duration = durSelect.value;
+        const picked = itemCheckboxes.filter((cb) => cb.checked).map((cb) => cb.value);
+        const channels = allCb.checked
+          ? ['All Gambling Channels (Land-based, Online, Blocking & Payment Tools)']
+          : picked;
+
+        if (!channels.length) {
+          alert('Please select at least one gambling channel to simulate.');
+          return;
+        }
+
+        const refCode = 'SIM-' + Math.floor(100000 + Math.random() * 900000);
+        const issuedDate = new Date().toLocaleString('en-GB');
+
+        latestCertData = {
+          refCode,
+          issuedDate,
+          name,
+          dob,
+          postcode,
+          duration,
+          channels
+        };
+
+        confirmSummary.textContent = name + ' - Demo reference ' + refCode + ' set for ' + duration + '.';
+        confirmList.innerHTML = '';
+        channels.forEach((ch) => {
+          const li = document.createElement('li');
+          li.textContent = 'Routed to: ' + ch;
+          confirmList.appendChild(li);
+        });
+
+        confirmBox.style.display = 'block';
+      });
+
+      mount.appendChild(form);
+      mount.appendChild(confirmBox);
+      portalSimBuilt = true;
+    }
 
     function togglePortalSim() {
       const wrap = document.getElementById('portalSimContainer');
-      const frame = document.getElementById('portalSimFrame');
-      if (!wrap || !frame) return;
+      if (!wrap) return;
 
       const isHidden = wrap.style.display === 'none';
       if (isHidden) {
-        if (!portalSimLoaded) {
-          frame.srcdoc = PORTAL_SIM_HTML;
-          portalSimLoaded = true;
-        }
+        renderPortalSim();
         wrap.style.display = 'block';
       } else {
         wrap.style.display = 'none';
