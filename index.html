@@ -224,6 +224,22 @@
       border-top: 1px solid rgba(148, 163, 184, 0.14);
     }
 
+    .faq-a-text p + p,
+    .faq-a-text ol {
+      margin-top: 12px;
+    }
+
+    .faq-a-text ol {
+      padding-left: 22px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .faq-a-text li strong {
+      color: var(--text-primary);
+    }
+
     .action-row {
       margin-top: 16px;
       display: flex;
@@ -397,6 +413,33 @@
         </div>
       </details>
 
+      <!-- FAQ 5 -->
+      <details class="faq-item">
+        <summary class="faq-question">
+          <span class="faq-q-left">
+            <span class="faq-q-text">Q. What if a checked-in person unlocks a machine, plays for around 10 minutes until the initial staff check has passed, and then hands the controls over to a self-excluded person who hasn't checked in (since doing so would flag them)—leaving the venue so staff don't see two people at the same machine, and waiting outside to collect and cash out the eVoucher or cash voucher?</span>
+          </span>
+          <span class="faq-q-controls">
+            <button class="listen-btn" type="button" onclick="event.preventDefault(); event.stopPropagation(); toggleReadFaq(this)">🔊 Listen</button>
+            <span class="faq-icon">+</span>
+          </span>
+        </summary>
+        <div class="faq-answer">
+          <div class="faq-a-text">
+            <p>A. Three safeguards work together to help prevent that:</p>
+            <ol>
+              <li><strong>Initial PIN-unlock check:</strong> Every PIN unlock triggers a notification for staff to verify within 10 minutes that the player matches the checked-in photo on the system—so if the checked-in person walks out after unlocking, staff can spot the mismatch during that check.</li>
+              <li><strong>Floor pressure mat under the machine:</strong> Each machine has a pressure-sensitive floor mat in front of it (with the seat placed on top of the mat), acting as a simple pressure switch whenever someone is positioned at the terminal—whether seated in the chair, standing, or using a wheelchair. The moment a player steps off the mat, the pressure breaks, automatically pausing gameplay and locking the screen to protect their active balance. On the rare occasion a player steps away and returns—or if someone tries to swap places—stepping back onto the mat and entering the PIN sends a fresh notification for staff to verify the player within 10 minutes, while anyone repeatedly stepping on and off to trigger alerts is immediately visible on the system.</li>
+              <li><strong>Reception-only cash-out option:</strong> Requiring eVouchers and cash vouchers to be redeemed at Reception rather than an anonymous automated cash-out machine helps prevent someone from doing a guest check-in, somehow managing to swap seats with a self-excluded person, and having the self-excluded person cash out the voucher and walk out anonymously without staff verifying who is redeeming the payout against the session.</li>
+            </ol>
+            <p>In practice, pulling off this kind of relay also forces the two accomplices to make multiple trips back and forth past the Reception desk—a clear behavioural red flag that staff trained on the system are quick to spot. Where the floor pressure mat already deters seat-swapping at the terminal, venues can even choose to keep their existing self-service cash-out machines in place rather than removing them.</p>
+          </div>
+          <div class="action-row">
+            <button class="listen-btn" type="button" onclick="event.stopPropagation(); toggleReadFaq(this)">🔊 Listen</button>
+          </div>
+        </div>
+      </details>
+
     </section>
 
     <h2 class="section-heading" id="scenarios-section">Real-World Scenarios</h2>
@@ -436,7 +479,7 @@
       const aText = item.querySelector('.faq-a-text')?.textContent || '';
 
       const cleanQ = qText.replace(/^(Q\.|Scenario:)\s*/i, '');
-      const cleanA = aText.replace(/^A\.\s*/i, '');
+      const cleanA = aText.replace(/^\s*A\.\s*/i, '');
 
       const isExpanded = Boolean(item && item.hasAttribute('open'));
       const speechText = isExpanded ? `${cleanQ} ... ${cleanA}` : cleanQ;
