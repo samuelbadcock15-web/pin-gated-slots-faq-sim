@@ -240,16 +240,53 @@
       color: var(--text-primary);
     }
 
+    .sim-embed-wrap {
+      margin-top: 14px;
+      border: 1px solid rgba(6, 182, 212, 0.45);
+      border-radius: 14px;
+      overflow: hidden;
+      background: #0b1320;
+    }
+
+    .sim-embed-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding: 8px 12px;
+      background: rgba(15, 23, 42, 0.95);
+      border-bottom: 1px solid rgba(148, 163, 184, 0.16);
+      font-family: var(--font-mono);
+      font-size: 0.75rem;
+      color: #67e8f9;
+    }
+
+    .sim-embed-frame {
+      display: block;
+      width: 100%;
+      height: 680px;
+      border: 0;
+      background: #0f1720;
+    }
+
     .action-row {
       margin-top: 16px;
       display: flex;
       align-items: center;
-      justify-content: flex-end;
+      justify-content: space-between;
       flex-wrap: wrap;
       gap: 12px;
     }
 
-    .listen-btn {
+    .action-group {
+      display: flex;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+
+    .listen-btn,
+    .sim-inline-btn {
       display: inline-flex;
       align-items: center;
       gap: 6px;
@@ -262,15 +299,18 @@
       padding: 6px 12px;
       border-radius: 9px;
       cursor: pointer;
+      text-decoration: none;
       transition: background 0.15s ease, border-color 0.15s ease, transform 0.1s ease;
     }
 
-    .listen-btn:hover {
+    .listen-btn:hover,
+    .sim-inline-btn:hover {
       background: rgba(6, 182, 212, 0.25);
       border-color: var(--cyan);
     }
 
-    .listen-btn:active {
+    .listen-btn:active,
+    .sim-inline-btn:active {
       transform: scale(0.96);
     }
 
@@ -278,41 +318,6 @@
       background: rgba(245, 158, 11, 0.22);
       border-color: var(--amber);
       color: var(--amber-light);
-    }
-
-    .coming-soon-card {
-      background: var(--bg-item);
-      border: 1px dashed var(--border-cyan);
-      border-radius: 14px;
-      padding: 20px 22px;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      flex-wrap: wrap;
-      gap: 12px;
-    }
-
-    .coming-soon-text {
-      font-size: 0.96rem;
-      font-weight: 800;
-      color: #67e8f9;
-    }
-
-    .coming-soon-sub {
-      font-size: 0.86rem;
-      color: var(--text-muted);
-      margin-top: 2px;
-    }
-
-    .coming-soon-badge {
-      font-family: var(--font-mono);
-      font-size: 0.75rem;
-      font-weight: 800;
-      color: #67e8f9;
-      background: rgba(6, 182, 212, 0.14);
-      border: 1px solid rgba(6, 182, 212, 0.45);
-      padding: 5px 12px;
-      border-radius: 999px;
     }
   </style>
 </head>
@@ -350,7 +355,19 @@
         </summary>
         <div class="faq-answer">
           <p class="faq-a-text">A. Nothing. However, if a trusted organisation with a proven track record of caring for people took on the responsibility—and the honour—of operating a single online self-exclusion portal—a Single National Intake &amp; Routing Hub—individuals could choose to exclude themselves from a single type of gambling or across all channels in moments, with that data instantly relayed to online operators, land-based venues, and device-blocking software of their choosing. Achieving that would require coordinated effort from campaigners, government backing, and industry-wide cooperation.</p>
+
+          <div id="portalSimContainer" class="sim-embed-wrap" style="display: none;">
+            <div class="sim-embed-bar">
+              <span>🧪 UNIFIED SELF-EXCLUSION PORTAL SIMULATION (DEMO)</span>
+              <button type="button" class="listen-btn" onclick="togglePortalSim(this)">✕ Hide</button>
+            </div>
+            <iframe id="portalSimFrame" class="sim-embed-frame" title="Unified Self-Exclusion Portal Simulation"></iframe>
+          </div>
+
           <div class="action-row">
+            <div class="action-group">
+              <button class="sim-inline-btn" type="button" onclick="event.stopPropagation(); togglePortalSim(this)">🧪 Try Portal Simulation</button>
+            </div>
             <button class="listen-btn" type="button" onclick="event.stopPropagation(); toggleReadFaq(this)">🔊 Listen</button>
           </div>
         </div>
@@ -512,19 +529,305 @@
       </details>
 
     </section>
-
-    <h2 class="section-heading" id="scenarios-section">Real-World Scenarios</h2>
-    <div class="coming-soon-card">
-      <div>
-        <div class="coming-soon-text">🎬 Real-World Scenarios — Coming Soon</div>
-        <div class="coming-soon-sub">Interactive walkthroughs and playable floor scenarios are currently in development.</div>
-      </div>
-      <span class="coming-soon-badge">COMING SOON</span>
-    </div>
   </main>
 
   <script>
     let activeListenBtn = null;
+    let portalSimLoaded = false;
+
+    const PORTAL_SIM_HTML = `<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <style>
+    *, *::before, *::after { box-sizing: border-box; }
+    body {
+      margin: 0;
+      padding: 1.25rem;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      background: #0f1720;
+      color: #f2f6f9;
+      line-height: 1.5;
+    }
+    h2 { margin: 0 0 0.25rem; color: #fde68a; font-size: 1.35rem; }
+    .sub { color: #a9c7da; font-size: 0.9rem; margin: 0 0 1rem; }
+    .notice {
+      background: #12202d;
+      border-left: 4px solid #4fc3f7;
+      padding: 0.75rem 1rem;
+      border-radius: 8px;
+      font-size: 0.84rem;
+      color: #cfe3f0;
+      margin-bottom: 1.1rem;
+    }
+    fieldset {
+      border: 1px solid #334b5f;
+      border-radius: 12px;
+      padding: 1rem;
+      margin-bottom: 1.1rem;
+      background: rgba(22, 36, 50, 0.45);
+    }
+    legend { font-weight: 700; padding: 0 0.4rem; font-size: 0.92rem; color: #e2f1f8; }
+    label { display: block; margin: 0.55rem 0 0.2rem; font-size: 0.88rem; font-weight: 600; }
+    label:first-child { margin-top: 0; }
+    input[type="text"], input[type="date"], select {
+      width: 100%;
+      padding: 0.65rem 0.75rem;
+      border-radius: 8px;
+      border: 1px solid #4a5f72;
+      background: #162432;
+      color: #f2f6f9;
+      font-size: 0.92rem;
+    }
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+      gap: 0.45rem;
+      margin-top: 0.4rem;
+    }
+    .grid label {
+      margin: 0;
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+      background: #162432;
+      border: 1px solid rgba(148, 163, 184, 0.16);
+      padding: 0.55rem 0.7rem;
+      border-radius: 8px;
+      cursor: pointer;
+      font-weight: 500;
+      font-size: 0.86rem;
+    }
+    button.primary {
+      width: 100%;
+      padding: 0.85rem 1.2rem;
+      font-size: 0.95rem;
+      font-weight: 700;
+      border: none;
+      border-radius: 10px;
+      background: linear-gradient(45deg, #4fc3f7, #2a9df4);
+      color: #0b1a24;
+      cursor: pointer;
+    }
+    button.secondary {
+      margin-top: 0.85rem;
+      padding: 0.65rem 1rem;
+      font-size: 0.88rem;
+      font-weight: 700;
+      border-radius: 8px;
+      border: 1px solid #4fc3f7;
+      background: rgba(79, 195, 247, 0.15);
+      color: #bae6fd;
+      cursor: pointer;
+    }
+    #confirmBox {
+      display: none;
+      margin-top: 1.1rem;
+      padding: 1rem;
+      border-radius: 12px;
+      background: rgba(16, 42, 56, 0.9);
+      border: 1px solid #4fc3f7;
+    }
+    #confirmBox h3 { margin: 0 0 0.35rem; color: #7dd3fc; font-size: 1.05rem; }
+    ul { margin: 0.5rem 0 0; padding-left: 1.15rem; font-size: 0.88rem; }
+  </style>
+</head>
+<body>
+  <h2>Unified Self-Exclusion Portal</h2>
+  <p class="sub">Interactive Simulation — Choose channels and test a simulated PDF certificate</p>
+  <div class="notice"><strong>Simulation Only:</strong> Educational demo showing single-portal routing. No personal data is stored or sent anywhere.</div>
+
+  <form id="simForm" onsubmit="runSim(event)">
+    <fieldset>
+      <legend>1. Applicant Details (Demo)</legend>
+      <label for="n">Full Name</label>
+      <input type="text" id="n" placeholder="e.g. Alex Taylor" required />
+      <label for="d">Date of Birth</label>
+      <input type="date" id="d" required />
+      <label for="p">Postcode / Area</label>
+      <input type="text" id="p" placeholder="e.g. NE8" />
+    </fieldset>
+
+    <fieldset>
+      <legend>2. Channels to Include</legend>
+      <div class="grid">
+        <label><input type="checkbox" id="allCh" onchange="toggleAll(this)" /> <strong>All Gambling Channels</strong></label>
+        <label><input type="checkbox" class="ch" value="Adult Gaming Centres (AGCs)" /> Adult Gaming Centres (AGCs)</label>
+        <label><input type="checkbox" class="ch" value="Bookmakers / Betting Shops" /> Bookmakers / Betting Shops</label>
+        <label><input type="checkbox" class="ch" value="Casinos" /> Casinos</label>
+        <label><input type="checkbox" class="ch" value="Bingo Halls" /> Bingo Halls</label>
+        <label><input type="checkbox" class="ch" value="High Street Machines & Pubs" /> High Street Machines &amp; Pubs</label>
+        <label><input type="checkbox" class="ch" value="Online Operators (National Portal)" /> Online Operators (National Portal)</label>
+        <label><input type="checkbox" class="ch" value="Device-Blocking Software" /> Device-Blocking Software</label>
+        <label><input type="checkbox" class="ch" value="Payment / Bank Blocks" /> Payment / Bank Blocks</label>
+      </div>
+    </fieldset>
+
+    <fieldset>
+      <legend>3. Duration</legend>
+      <label for="dur">Exclusion Period</label>
+      <select id="dur">
+        <option value="6 months">6 months</option>
+        <option value="1 year">1 year</option>
+        <option value="5 years" selected>5 years</option>
+        <option value="Indefinite">Indefinite</option>
+      </select>
+    </fieldset>
+
+    <button type="submit" class="primary">Simulate Self-Exclusion Routing</button>
+  </form>
+
+  <div id="confirmBox" aria-live="polite">
+    <h3>Simulated Exclusion Recorded</h3>
+    <p id="sumLine" style="margin:0;font-size:0.9rem;"></p>
+    <ul id="chList"></ul>
+    <button type="button" class="secondary" onclick="makePdf()">📄 Download Simulated Certificate (PDF)</button>
+  </div>
+
+  <script>
+    let certData = null;
+
+    function toggleAll(master) {
+      document.querySelectorAll('.ch').forEach((c) => { c.checked = master.checked; });
+    }
+
+    function runSim(e) {
+      e.preventDefault();
+      const name = document.getElementById('n').value.trim();
+      const dob = document.getElementById('d').value;
+      const postcode = document.getElementById('p').value.trim() || 'Not provided';
+      const duration = document.getElementById('dur').value;
+      const all = document.getElementById('allCh').checked;
+      const picked = Array.from(document.querySelectorAll('.ch')).filter((c) => c.checked).map((c) => c.value);
+      const channels = all ? ['All Gambling Channels (Land-based, Online, Blocking & Payment Tools)'] : picked;
+      if (!channels.length) { alert('Select at least one channel.'); return; }
+
+      const refCode = 'SIM-' + Math.floor(100000 + Math.random() * 900000);
+      const issuedDate = new Date().toLocaleString('en-GB');
+      certData = { refCode, issuedDate, name, dob, postcode, duration, channels };
+
+      document.getElementById('sumLine').textContent = `${name} — Demo reference ${refCode} set for ${duration}.`;
+      const ul = document.getElementById('chList');
+      ul.innerHTML = '';
+      channels.forEach((ch) => {
+        const li = document.createElement('li');
+        li.textContent = `Routed to: ${ch}`;
+        ul.appendChild(li);
+      });
+      document.getElementById('confirmBox').style.display = 'block';
+    }
+
+    function pdfEsc(s) {
+      return String(s || '')
+        .replace(/[\\u2013\\u2014]/g, '-')
+        .replace(/[\\u2018\\u2019]/g, "'")
+        .replace(/[\\u201C\\u201D]/g, '"')
+        .replace(/[^\\x20-\\x7E]/g, '')
+        .replace(/\\\\/g, '\\\\\\\\')
+        .replace(/\\(/g, '\\\\(')
+        .replace(/\\)/g, '\\\\)');
+    }
+
+    function wrapLines(text, maxLen) {
+      const words = String(text || '').split(/\\s+/).filter(Boolean);
+      const out = [];
+      let cur = '';
+      words.forEach((w) => {
+        const next = cur ? cur + ' ' + w : w;
+        if (next.length <= maxLen) cur = next;
+        else { if (cur) out.push(cur); cur = w; }
+      });
+      if (cur) out.push(cur);
+      return out.length ? out : [''];
+    }
+
+    function makePdf() {
+      if (!certData) return;
+      const ops = [];
+      let y = 780;
+      const line = (txt, sz, bold, rgb, x) => {
+        ops.push(\`BT \${bold ? '/F2' : '/F1'} \${sz} Tf \${rgb || '0.06 0.09 0.13'} rg 1 0 0 1 \${x || 50} \${y} Tm (\${pdfEsc(txt)}) Tj ET\`);
+      };
+
+      line('SIMULATION / EDUCATIONAL DEMONSTRATION ONLY - NOT A VALID EXCLUSION RECORD', 9, true, '0.65 0.25 0.05');
+      y -= 26;
+      line('Simulated Self-Exclusion Certificate', 20, true, '0.06 0.09 0.13');
+      y -= 20;
+      line(\`Reference: \${certData.refCode}   |   Generated: \${certData.issuedDate}\`, 10, false, '0.35 0.42 0.50');
+      y -= 14;
+      ops.push(\`0.78 0.82 0.86 RG 1 w 50 \${y} m 545 \${y} l S\`);
+      y -= 24;
+      line('Applicant Details (Simulated)', 13, true);
+      y -= 18;
+      line(\`Full Name: \${certData.name}\`, 11, false); y -= 16;
+      line(\`Date of Birth: \${certData.dob || 'Not provided'}\`, 11, false); y -= 16;
+      line(\`Postcode / Area: \${certData.postcode}\`, 11, false); y -= 16;
+      line(\`Selected Duration: \${certData.duration}\`, 11, true); y -= 24;
+      line('Selected Channels for Simulated Routing:', 13, true); y -= 18;
+
+      certData.channels.forEach((ch) => {
+        wrapLines('- ' + ch, 74).forEach((l) => {
+          if (y < 95) return;
+          line(l, 11, false); y -= 16;
+        });
+      });
+
+      y = Math.min(y - 12, 85);
+      if (y < 45) y = 45;
+      ops.push(\`0.78 0.82 0.86 RG 1 w 50 \${y + 14} m 545 \${y + 14} l S\`);
+      wrapLines('Created by the Unified Self-Exclusion Portal simulation. No personal data was transmitted or stored.', 85)
+        .forEach((l) => { line(l, 9, false, '0.40 0.46 0.52'); y -= 12; });
+
+      const stream = ops.join('\\n');
+      const len = new TextEncoder().encode(stream).length;
+      const objs = [
+        '1 0 obj\\n<< /Type /Catalog /Pages 2 0 R >>\\nendobj\\n',
+        '2 0 obj\\n<< /Type /Pages /Kids [3 0 R] /Count 1 >>\\nendobj\\n',
+        '3 0 obj\\n<< /Type /Page /Parent 2 0 R /MediaBox [0 0 595 842] /Resources << /Font << /F1 4 0 R /F2 5 0 R >> >> /Contents 6 0 R >>\\nendobj\\n',
+        '4 0 obj\\n<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica >>\\nendobj\\n',
+        '5 0 obj\\n<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica-Bold >>\\nendobj\\n',
+        \`6 0 obj\\n<< /Length \${len} >>\\nstream\\n\${stream}\\nendstream\\nendobj\\n\`
+      ];
+
+      let pdf = '%PDF-1.4\\n';
+      const offsets = [0];
+      objs.forEach((o) => { offsets.push(new TextEncoder().encode(pdf).length); pdf += o; });
+      const xref = new TextEncoder().encode(pdf).length;
+      pdf += \`xref\\n0 \${objs.length + 1}\\n0000000000 65535 f \\n\`;
+      for (let i = 1; i < offsets.length; i++) pdf += \`\${String(offsets[i]).padStart(10, '0')} 00000 n \\n\`;
+      pdf += \`trailer\\n<< /Size \${objs.length + 1} /Root 1 0 R >>\\nstartxref\\n\${xref}\\n%%EOF\`;
+
+      const blob = new Blob([pdf], { type: 'application/pdf' });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = \`simulated-self-exclusion-certificate-\${certData.refCode}.pdf\`;
+      document.body.appendChild(a);
+      a.click();
+      document.body.removeChild(a);
+      setTimeout(() => URL.revokeObjectURL(url), 1000);
+    }
+  <\/script>
+</body>
+</html>`;
+
+    function togglePortalSim() {
+      const wrap = document.getElementById('portalSimContainer');
+      const frame = document.getElementById('portalSimFrame');
+      if (!wrap || !frame) return;
+
+      const isHidden = wrap.style.display === 'none';
+      if (isHidden) {
+        if (!portalSimLoaded) {
+          frame.srcdoc = PORTAL_SIM_HTML;
+          portalSimLoaded = true;
+        }
+        wrap.style.display = 'block';
+      } else {
+        wrap.style.display = 'none';
+      }
+    }
 
     function resetListenButton(btn) {
       if (!btn) return;
