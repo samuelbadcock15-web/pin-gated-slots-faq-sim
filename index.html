@@ -38,7 +38,7 @@
       font-family: var(--font-sans);
       color: var(--text-primary);
       line-height: 1.6;
-      padding: 28px 16px 60px;
+      padding: 34px 16px 60px;
     }
 
     .container {
@@ -46,73 +46,12 @@
       margin: 0 auto;
     }
 
-    .top-nav {
-      display: flex;
-      align-items: center;
-      justify-content: flex-start;
-      flex-wrap: wrap;
-      gap: 12px;
-      margin-bottom: 24px;
-    }
-
-    .sim-links {
-      display: flex;
-      align-items: center;
-      flex-wrap: wrap;
-      gap: 10px;
-    }
-
-    .sim-btn {
-      display: inline-flex;
-      align-items: center;
-      gap: 7px;
-      background: var(--bg-card);
-      border: 1px solid var(--border-subtle);
-      color: var(--text-primary);
-      text-decoration: none;
-      font-size: 0.84rem;
-      font-weight: 800;
-      padding: 9px 15px;
-      border-radius: 11px;
-      transition: border-color 0.15s ease, background 0.15s ease, color 0.15s ease, transform 0.1s ease;
-    }
-
-    .sim-btn:hover {
-      border-color: var(--amber);
-      color: var(--amber-light);
-    }
-
-    .sim-btn--staff {
-      border-color: rgba(245, 158, 11, 0.4);
-      color: var(--amber-light);
-    }
-
-    .sim-btn--staff:hover {
-      border-color: var(--amber);
-      background: rgba(245, 158, 11, 0.12);
-    }
-
-    .sim-btn--customer {
-      border-color: rgba(6, 182, 212, 0.45);
-      color: #67e8f9;
-    }
-
-    .sim-btn--customer:hover {
-      border-color: var(--cyan);
-      background: rgba(6, 182, 212, 0.14);
-      color: #cffafe;
-    }
-
-    .sim-btn:active {
-      transform: scale(0.97);
-    }
-
     .hero-card {
       background: var(--bg-card);
       border: 1.5px solid var(--border-amber);
       border-radius: 20px;
       padding: 28px 28px;
-      margin-bottom: 22px;
+      margin-bottom: 24px;
       box-shadow: 0 20px 50px rgba(0, 0, 0, 0.75), inset 0 0 28px rgba(245, 158, 11, 0.06);
     }
 
@@ -131,48 +70,53 @@
       margin-bottom: 18px;
     }
 
-    .jump-bar {
+    .sim-bar {
       display: flex;
       align-items: center;
       flex-wrap: wrap;
-      gap: 10px;
-      padding-top: 16px;
+      gap: 12px;
+      padding-top: 18px;
       border-top: 1px solid rgba(148, 163, 184, 0.15);
     }
 
-    .jump-pill {
+    .sim-btn {
       display: inline-flex;
       align-items: center;
-      gap: 7px;
-      font-family: var(--font-mono);
-      font-size: 0.78rem;
-      font-weight: 800;
+      gap: 8px;
+      background: rgba(15, 23, 42, 0.9);
+      border: 1px solid var(--border-subtle);
+      color: var(--text-primary);
       text-decoration: none;
-      padding: 7px 14px;
-      border-radius: 999px;
-      transition: background 0.15s ease, border-color 0.15s ease, transform 0.1s ease;
+      font-size: 0.86rem;
+      font-weight: 800;
+      padding: 10px 16px;
+      border-radius: 11px;
+      transition: border-color 0.15s ease, background 0.15s ease, color 0.15s ease, transform 0.1s ease;
     }
 
-    .jump-pill--faq {
-      background: rgba(245, 158, 11, 0.14);
-      border: 1px solid rgba(245, 158, 11, 0.45);
-      color: var(--amber-light);
-    }
-
-    .jump-pill--faq:hover {
-      background: rgba(245, 158, 11, 0.24);
-      border-color: var(--amber);
-    }
-
-    .jump-pill--scenario {
-      background: rgba(6, 182, 212, 0.14);
-      border: 1px solid rgba(6, 182, 212, 0.45);
+    .sim-btn--customer {
+      border-color: rgba(6, 182, 212, 0.45);
       color: #67e8f9;
     }
 
-    .jump-pill--scenario:hover {
-      background: rgba(6, 182, 212, 0.24);
+    .sim-btn--customer:hover {
       border-color: var(--cyan);
+      background: rgba(6, 182, 212, 0.14);
+      color: #cffafe;
+    }
+
+    .sim-btn--staff {
+      border-color: rgba(245, 158, 11, 0.45);
+      color: var(--amber-light);
+    }
+
+    .sim-btn--staff:hover {
+      border-color: var(--amber);
+      background: rgba(245, 158, 11, 0.14);
+    }
+
+    .sim-btn:active {
+      transform: scale(0.97);
     }
 
     .section-heading {
@@ -183,7 +127,6 @@
       text-transform: uppercase;
       color: var(--text-muted);
       margin: 28px 0 12px 4px;
-      scroll-margin-top: 20px;
     }
 
     .section-heading:first-of-type {
@@ -328,19 +271,12 @@
 <body>
 
   <main class="container">
-    <nav class="top-nav">
-      <div class="sim-links">
-        <a class="sim-btn sim-btn--customer" href="https://pin-protected-slots-sim-customer.onrender.com/" target="_blank" rel="noopener noreferrer">🎮 Customer Simulation</a>
-        <a class="sim-btn sim-btn--staff" href="https://pin-protected-slots-sim.onrender.com/" target="_blank" rel="noopener noreferrer">🛡️ Staff Simulation</a>
-      </div>
-    </nav>
-
     <header class="hero-card">
       <h1 class="hero-title">Pin-Protected Slots™ — FAQs &amp; Real-World Scenarios</h1>
       <p class="hero-subtitle">Click any question below to expand the answer or listen aloud.</p>
-      <div class="jump-bar">
-        <a class="jump-pill jump-pill--faq" href="#questions-section">❓ Questions</a>
-        <a class="jump-pill jump-pill--scenario" href="#scenarios-section">🎬 Real-World Scenarios</a>
+      <div class="sim-bar">
+        <a class="sim-btn sim-btn--customer" href="https://pin-protected-slots-sim-customer.onrender.com/" target="_blank" rel="noopener noreferrer">🎮 Customer Simulation</a>
+        <a class="sim-btn sim-btn--staff" href="https://pin-protected-slots-sim.onrender.com/" target="_blank" rel="noopener noreferrer">🛡️ Staff Simulation</a>
       </div>
     </header>
 
