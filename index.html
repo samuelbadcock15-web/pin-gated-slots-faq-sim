@@ -601,7 +601,7 @@
     <section class="faq-list" id="faqList">
 
       <!-- FAQ 1 -->
-      <details class="faq-item">
+      <details class="faq-item" name="faq-accordion">
         <summary class="faq-question">
           <span class="faq-q-left">
             <span class="faq-q-text">Q. What's to stop someone who self-excludes from simply going elsewhere?</span>
@@ -632,7 +632,7 @@
       </details>
 
       <!-- FAQ 2 -->
-      <details class="faq-item">
+      <details class="faq-item" name="faq-accordion">
         <summary class="faq-question">
           <span class="faq-q-left">
             <span class="faq-q-text">Q. How do customers check in to the venue?</span>
@@ -680,7 +680,7 @@
       </details>
 
       <!-- FAQ 3 -->
-      <details class="faq-item">
+      <details class="faq-item" name="faq-accordion">
         <summary class="faq-question">
           <span class="faq-q-left">
             <span class="faq-q-text">Q. How does the system know if someone checking in is self-excluded?</span>
@@ -714,7 +714,7 @@
       </details>
 
       <!-- FAQ 4 -->
-      <details class="faq-item">
+      <details class="faq-item" name="faq-accordion">
         <summary class="faq-question">
           <span class="faq-q-left">
             <span class="faq-q-text">Q. How do staff check that the person playing—and anyone watching—isn't self-excluded?</span>
@@ -748,7 +748,7 @@
       </details>
 
       <!-- FAQ 5 -->
-      <details class="faq-item">
+      <details class="faq-item" name="faq-accordion">
         <summary class="faq-question">
           <span class="faq-q-left">
             <span class="faq-q-text">Q. What if a checked-in person unlocks a machine, plays for around 10 minutes until the initial staff check has passed, and then hands the controls over to a self-excluded person who hasn't checked in (since doing so would flag them)—leaving the venue so staff don't see two people at the same machine, and waiting outside to collect and cash out the eVoucher or cash voucher?</span>
@@ -790,7 +790,7 @@
       </details>
 
       <!-- FAQ 6 -->
-      <details class="faq-item">
+      <details class="faq-item" name="faq-accordion">
         <summary class="faq-question">
           <span class="faq-q-left">
             <span class="faq-q-text">Q. What's to stop a self-excluded customer from coming into the venue, playing for less than 10 minutes, and leaving before staff have had the opportunity to carry out the verification check?</span>
@@ -824,7 +824,7 @@
       </details>
 
       <!-- FAQ 7 -->
-      <details class="faq-item">
+      <details class="faq-item" name="faq-accordion">
         <summary class="faq-question">
           <span class="faq-q-left">
             <span class="faq-q-text">Q. What is the staff procedure if the person playing at the machine does not match the person checked in to that session?</span>
@@ -866,7 +866,7 @@
       </details>
 
       <!-- FAQ 8 -->
-      <details class="faq-item">
+      <details class="faq-item" name="faq-accordion">
         <summary class="faq-question">
           <span class="faq-q-left">
             <span class="faq-q-text">Q. What is the consequence for anyone found to be sharing their account?</span>
@@ -909,10 +909,26 @@
   </main>
 
   <script>
-    let activeListenBtn = null;
+    let activeListenItem = null;
     let portalSimBuilt = false;
     let latestCertData = null;
     let activeCheckinMode = null;
+
+    // Auto-close other open FAQs (fallback for older browsers + stop active speech on collapse)
+    document.querySelectorAll('.faq-item').forEach((detailsEl) => {
+      detailsEl.addEventListener('toggle', () => {
+        if (detailsEl.open) {
+          document.querySelectorAll('.faq-item[open]').forEach((otherEl) => {
+            if (otherEl !== detailsEl) {
+              otherEl.removeAttribute('open');
+            }
+          });
+        } else if (activeListenItem === detailsEl && 'speechSynthesis' in window) {
+          window.speechSynthesis.cancel();
+          resetAllListenButtons();
+        }
+      });
+    });
 
     function toggleFaqSim(cardId) {
       const card = document.getElementById(cardId);
@@ -987,6 +1003,12 @@
       'Payment / Bank Blocks'
     ];
 
+    function formatUkDate(isoDate) {
+      const match = /^(\d{4})-(\d{2})-(\d{2})$/.exec(String(isoDate || '').trim());
+      if (!match) return isoDate || 'Not provided';
+      return `${match[3]}/${match[2]}/${match[1]} (${isoDate})`;
+    }
+
     function pdfEsc(str) {
       return String(str || '')
         .replace(/[\u2013\u2014]/g, '-')
@@ -1041,7 +1063,7 @@
       y -= 18;
       addLine('Full Name: ' + data.name, 11, false);
       y -= 16;
-      addLine('Date of Birth: ' + (data.dob || 'Not provided'), 11, false);
+      addLine('Date of Birth: ' + formatUkDate(data.dob), 11, false);
       y -= 16;
       addLine('Postcode / Area: ' + data.postcode, 11, false);
       y -= 16;
@@ -1324,10 +1346,23 @@
       }
     }
 
-    function resetListenButton(btn) {
-      if (!btn) return;
-      btn.classList.remove('speaking');
-      btn.textContent = '🔊 Listen';
+    function setItemListenState(item, isSpeaking) {
+      if (!item) return;
+      item.querySelectorAll('.listen-btn').forEach((btn) => {
+        btn.classList.toggle('speaking', isSpeaking);
+        btn.textContent = isSpeaking ? '⏹ Stop' : '🔊 Listen';
+      });
+    }
+
+    function resetAllListenButtons() {
+      if (activeListenItem) {
+        setItemListenState(activeListenItem, false);
+        activeListenItem = null;
+      }
+      document.querySelectorAll('.faq-item .listen-btn').forEach((btn) => {
+        btn.classList.remove('speaking');
+        btn.textContent = '🔊 Listen';
+      });
     }
 
     function toggleReadFaq(btn) {
@@ -1336,38 +1371,45 @@
         return;
       }
 
-      const wasSpeakingThis = activeListenBtn === btn && window.speechSynthesis.speaking;
+      const item = btn.closest('.faq-item');
+      if (!item) return;
+
+      const wasSpeakingThis = activeListenItem === item && window.speechSynthesis.speaking;
       window.speechSynthesis.cancel();
-      resetListenButton(activeListenBtn);
-      activeListenBtn = null;
+      resetAllListenButtons();
 
       if (wasSpeakingThis) return;
 
-      const item = btn.closest('.faq-item');
-      const qText = item.querySelector('.faq-q-text')?.textContent || '';
-      const aText = item.querySelector('.faq-a-text')?.textContent || '';
+      const qEl = item.querySelector('.faq-q-text');
+      const aEl = item.querySelector('.faq-a-text');
+      const qText = (qEl ? qEl.innerText : '') || '';
+      const aText = (aEl ? aEl.innerText : '') || '';
 
-      const cleanQ = qText.replace(/^(Q\.|Scenario:)\s*/i, '');
-      const cleanA = aText.replace(/^\s*A\.\s*/i, '');
+      const cleanQ = qText.replace(/^(Q\.|Scenario:)\s*/i, '').trim();
+      const cleanA = aText.replace(/^\s*A\.\s*/i, '').trim();
 
-      const isExpanded = Boolean(item && item.hasAttribute('open'));
+      const isExpanded = item.hasAttribute('open');
       const speechText = isExpanded ? cleanA : cleanQ;
+      if (!speechText) return;
 
       const utterance = new SpeechSynthesisUtterance(speechText);
       utterance.lang = 'en-GB';
       utterance.rate = 0.98;
 
-      activeListenBtn = btn;
-      btn.classList.add('speaking');
-      btn.textContent = '⏹ Stop';
+      activeListenItem = item;
+      setItemListenState(item, true);
 
       utterance.onend = () => {
-        resetListenButton(btn);
-        if (activeListenBtn === btn) activeListenBtn = null;
+        if (activeListenItem === item) {
+          setItemListenState(item, false);
+          activeListenItem = null;
+        }
       };
       utterance.onerror = () => {
-        resetListenButton(btn);
-        if (activeListenBtn === btn) activeListenBtn = null;
+        if (activeListenItem === item) {
+          setItemListenState(item, false);
+          activeListenItem = null;
+        }
       };
 
       window.speechSynthesis.speak(utterance);
